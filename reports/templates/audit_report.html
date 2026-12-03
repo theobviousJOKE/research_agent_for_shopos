@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{{ brand_name }} — Brand Audit Report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0d0b;
+  --card:#161412;
+  --card2:#1d1b18;
+  --border:#2d2a26;
+  --border2:#3d3930;
+  --text:#ede8df;
+  --text2:#c2bdb4;
+  --muted:#6b6560;
+  --subtle:#3a3630;
+  --blue:#60a5fa;
+  --green:#4ade80;
+  --amber:#e8a84c;
+  --red:#f87171;
+  --purple:#c084fc;
+  --r:10px;
+}
+html{font-size:15px;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  max-width:900px;margin:0 auto;padding:0 1.75rem 5rem;line-height:1.65;
+}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3{line-height:1.2}
+
+/* ── Report header ────────────────────────────────────────────────────────── */
+.rpt-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:4rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:0;
+  gap:3rem;flex-wrap:wrap;
+}
+.rpt-eyebrow{
+  font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--amber);margin-bottom:.7rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.rpt-eyebrow::before{
+  content:"";display:inline-block;width:16px;height:2px;background:var(--amber);border-radius:1px;
+}
+.rpt-brand{font-size:3rem;font-weight:900;letter-spacing:-.8px}
+.rpt-title{font-size:1rem;color:var(--muted);margin-top:.5rem;line-height:1.5}
+.rpt-meta{
+  display:flex;gap:1.5rem;font-size:.75rem;color:var(--muted);
+  margin-top:.75rem;flex-wrap:wrap;
+}
+.rpt-meta span::before{content:"·";margin-right:.4rem;opacity:.4}
+.rpt-meta span:first-child::before{content:""}
+.rpt-badge{
+  display:inline-block;padding:.15rem .55rem;border-radius:4px;
+  font-size:.7rem;font-weight:700;border:1px solid currentColor;margin-left:.5rem;
+}
+
+/* Health ring */
+.health-ring{flex-shrink:0;text-align:center}
+.ring-wrap{position:relative;width:130px;height:130px}
+.ring-svg{transform:rotate(-90deg)}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:900}
+.ring-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.5rem}
+
+/* ── KPI strip ────────────────────────────────────────────────────────────── */
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;
+  margin:2rem 0 2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);
+}
+.kpi-chip{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:.85rem 1.1rem;display:flex;flex-direction:column;gap:.2rem;
+  position:relative;overflow:hidden;
+}
+.kpi-chip::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--amber);opacity:.5;
+}
+.kpi-chip-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.kpi-chip-val{font-size:1.45rem;font-weight:900;letter-spacing:-.5px;line-height:1;color:var(--text)}
+.kpi-chip-sub{font-size:.68rem;color:var(--muted);margin-top:.1rem}
+
+/* ── Executive summary ────────────────────────────────────────────────────── */
+.exec-section-label{
+  font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;
+  padding-top:2rem;
+}
+.exec-section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+.exec{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:3rem}
+.exec-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem 1.75rem;
+}
+.exec-card.wins{border-left:4px solid var(--green);background:rgba(74,222,128,.03)}
+.exec-card.gaps{border-left:4px solid var(--amber);background:rgba(232,168,76,.03)}
+.exec-ttl{
+  font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem;
+}
+.exec-ttl.wins{color:var(--green)}
+.exec-ttl.wins::before{content:"✦";font-size:.65rem}
+.exec-ttl.gaps{color:var(--amber)}
+.exec-ttl.gaps::before{content:"◆";font-size:.65rem}
+.exec-list{list-style:none;padding:0}
+.exec-list li{
+  font-size:.84rem;padding:.4rem 0;padding-left:1.35rem;
+  position:relative;border-bottom:1px solid var(--border);color:var(--text);line-height:1.5;
+}
+.exec-list li:last-child{border-bottom:none}
+.exec-list li::before{position:absolute;left:0;font-weight:700}
+.exec-list.wins li::before{content:"✓";color:var(--green)}
+.exec-list.gaps li::before{content:"⚠";color:var(--amber)}
+
+/* ── Section structure ────────────────────────────────────────────────────── */
+.section{margin:5rem 0 0}
+.sec-hdr{
+  display:flex;align-items:center;gap:.85rem;
+  padding:1.25rem 1.25rem 1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  border-left:3px solid var(--amber);
+  margin-bottom:2rem;
+  background:var(--card);
+  border-radius:0 var(--r) 0 0;
+}
+.sec-num{
+  font-size:.62rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--amber);
+  background:rgba(232,168,76,.1);border:1px solid rgba(232,168,76,.2);
+  padding:.18rem .55rem;border-radius:4px;flex-shrink:0;
+}
+.sec-title{font-size:1.25rem;font-weight:800;letter-spacing:-.4px;flex:1}
+.sec-score-badge{
+  font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:6px;
+  margin-left:auto;
+}
+.subsec{margin-top:1.5rem}
+.subsec-title{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--muted);margin-bottom:.85rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.35rem}
+.card+.card{margin-top:.75rem}
+
+/* ── Info table (Section 1) ───────────────────────────────────────────────── */
+.info-table{width:100%;border-collapse:collapse;font-size:.87rem}
+.info-table tr{border-bottom:1px solid var(--border)}
+.info-table tr:last-child{border-bottom:none}
+.info-table td{padding:.65rem .9rem;vertical-align:top;line-height:1.55}
+.info-table td:first-child{color:var(--muted);font-weight:600;width:180px;white-space:nowrap;background:var(--card2)}
+
+/* ── Score pills ──────────────────────────────────────────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid transparent}
+.pill-green{background:rgba(74,222,128,.1);color:var(--green);border-color:rgba(74,222,128,.2)}
+.pill-amber{background:rgba(245,158,11,.1);color:var(--amber);border-color:rgba(245,158,11,.2)}
+.pill-red{background:rgba(248,113,113,.1);color:var(--red);border-color:rgba(248,113,113,.2)}
+.pill-blue{background:rgba(96,165,250,.1);color:var(--blue);border-color:rgba(96,165,250,.2)}
+.pill-muted{background:rgba(107,101,96,.1);color:var(--muted);border-color:rgba(107,101,96,.15)}
+
+/* ── Score grid (metrics row) ─────────────────────────────────────────────── */
+.score-grid{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.score-item{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1.1rem;min-width:140px;flex:1}
+.score-item-label{font-size:.63rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.score-item-val{font-size:1.6rem;font-weight:900;line-height:1}
+
+/* ── Check / warn lists ───────────────────────────────────────────────────── */
+.check-list{list-style:none;padding:0}
+.check-list li{display:flex;align-items:flex-start;gap:.55rem;
+  font-size:.87rem;padding:.32rem 0;border-bottom:1px solid var(--border)}
+.check-list li:last-child{border-bottom:none}
+.ci{flex-shrink:0;font-size:.9rem;margin-top:.05rem}
+.ci-ok{color:var(--green)}
+.ci-warn{color:var(--amber)}
+.ci-bad{color:var(--red)}
+
+/* ── Before / After rewrite ───────────────────────────────────────────────── */
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.ba-box{border-radius:var(--r);padding:1rem 1.15rem;font-size:.86rem;line-height:1.65}
+.ba-before{background:rgba(248,113,113,.05);border-left:3px solid var(--red)}
+.ba-after{background:rgba(74,222,128,.05);border-left:3px solid var(--green)}
+.ba-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
+.ba-before .ba-label{color:var(--red)}
+.ba-after  .ba-label{color:var(--green)}
+.ba-text{color:var(--text);font-style:italic}
+
+/* ── Format bars (Ads) ────────────────────────────────────────────────────── */
+.fmt-bars{display:flex;flex-direction:column;gap:.55rem}
+.fmt-row{display:flex;align-items:center;gap:.75rem;font-size:.84rem}
+.fmt-label{width:75px;color:var(--muted);font-weight:500;font-size:.78rem;text-align:right}
+.fmt-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.fmt-fill{height:100%;border-radius:4px}
+.fmt-pct{width:36px;text-align:right;font-size:.78rem;font-weight:700}
+
+/* ── Stat row ─────────────────────────────────────────────────────────────── */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
+.stat-box{background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:.85rem 1rem;text-align:center}
+.stat-num{font-size:1.7rem;font-weight:800;line-height:1;margin-bottom:.15rem}
+.stat-label{font-size:.7rem;color:var(--muted);font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em}
+
+/* ── Quick-win cards ──────────────────────────────────────────────────────── */
+.qw-list{display:flex;flex-direction:column;gap:.65rem}
+.qw-card{background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:.85rem 1.1rem;display:flex;align-items:flex-start;gap:.9rem}
+.qw-num{width:26px;height:26px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;margin-top:.05rem}
+.qw-body{flex:1;font-size:.87rem;line-height:1.55}
+
+/* ── GEO citation table ───────────────────────────────────────────────────── */
+.cite-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.cite-table th{text-align:left;padding:.55rem .85rem;background:var(--card2);
+  color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.cite-table td{padding:.6rem .85rem;border-bottom:1px solid var(--border);
+  vertical-align:top}
+.cite-table tr:last-child td{border-bottom:none}
+.cite-status{font-size:.78rem;font-weight:700;white-space:nowrap}
+.cs-yes{color:var(--green)}
+.cs-partial{color:var(--amber)}
+.cs-no{color:var(--red)}
+
+/* ── Schema checklist ─────────────────────────────────────────────────────── */
+.schema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
+.schema-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;
+  background:var(--card2);border:1px solid var(--border);border-radius:6px;
+  padding:.45rem .75rem}
+.si-icon{font-size:.85rem;flex-shrink:0}
+
+/* ── PageSpeed circles ────────────────────────────────────────────────────── */
+.ps-row{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap}
+.ps-circle{text-align:center;min-width:120px}
+.ps-ring-wrap{position:relative;width:100px;height:100px;margin:0 auto .5rem}
+.ps-ring-svg{transform:rotate(-90deg)}
+.ps-ring-num{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:1.65rem;font-weight:800}
+.ps-device{font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--muted)}
+
+/* ── CWV row ──────────────────────────────────────────────────────────────── */
+.cwv-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.cwv-box{background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  padding:.7rem 1rem;min-width:110px;flex:1;text-align:center}
+.cwv-val{font-size:1.35rem;font-weight:800;margin-bottom:.1rem}
+.cwv-lbl{font-size:.68rem;color:var(--muted);font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em}
+
+/* ── CRO fixes table ──────────────────────────────────────────────────────── */
+.fix-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.fix-table th{text-align:left;padding:.55rem .85rem;background:var(--card2);
+  color:var(--muted);font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.fix-table td{padding:.65rem .85rem;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.5}
+.fix-table tr:last-child td{border-bottom:none}
+.effort{display:inline-block;padding:.18rem .55rem;border-radius:5px;
+  font-size:.72rem;font-weight:700}
+.effort-low{background:rgba(34,197,94,.12);color:var(--green)}
+.effort-med{background:rgba(245,158,11,.12);color:var(--amber)}
+.effort-high{background:rgba(239,68,68,.12);color:var(--red)}
+
+/* ── Competitor table ─────────────────────────────────────────────────────── */
+.comp-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.comp-table th{text-align:left;padding:.55rem .85rem;background:var(--card2);
+  color:var(--muted);font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.comp-table td{padding:.7rem .85rem;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.5}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-name{font-weight:700;color:var(--text)}
+
+/* ── Impact metadata lines ───────────────────────────────────────────────── */
+.impact-line{margin-top:.35rem;font-size:.78rem;line-height:1.45}
+.impact-pct{color:var(--green);font-weight:700}
+.impact-metric{color:var(--muted)}
+.impact-time{font-size:.73rem;color:var(--muted);margin-top:.12rem}
+.conf-dots{font-size:.72rem;margin-top:.18rem;display:flex;align-items:center;gap:.3rem}
+.conf-tooltip{cursor:default;color:var(--muted);font-size:.7rem}
+
+/* ── Opportunity callouts ─────────────────────────────────────────────────── */
+.opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem}
+.opp-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);
+  padding:1rem 1.1rem;border-top:3px solid var(--blue)}
+.opp-num{font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--blue);margin-bottom:.35rem}
+.opp-text{font-size:.86rem;line-height:1.55}
+
+/* ── Strategic rec cards ──────────────────────────────────────────────────── */
+.rec-list{display:flex;flex-direction:column;gap:.75rem}
+.rec-card{background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.1rem 1.25rem;
+  display:flex;align-items:flex-start;gap:1rem}
+.rec-num{width:34px;height:34px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:.95rem;font-weight:800;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0}
+.rec-text{flex:1;font-size:.88rem;line-height:1.6}
+
+/* ── Funnel tags ──────────────────────────────────────────────────────────── */
+.funnel-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.ftag{font-size:.75rem;font-weight:600;padding:.2rem .6rem;border-radius:5px;
+  border:1px solid currentColor}
+.ftag-on{color:var(--green);border-color:rgba(34,197,94,.35)}
+.ftag-off{color:var(--subtle);border-color:var(--border)}
+
+/* ── Roadmap steps ────────────────────────────────────────────────────────── */
+.roadmap{display:flex;flex-direction:column;gap:.5rem}
+.rm-step{display:flex;align-items:flex-start;gap:.75rem;font-size:.87rem;
+  padding:.5rem 0;border-bottom:1px solid var(--border)}
+.rm-step:last-child{border-bottom:none}
+.rm-n{width:24px;height:24px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;margin-top:.1rem}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.divider{border:none;border-top:1px solid var(--border);margin:2rem 0}
+
+/* ── Market Forecast block ────────────────────────────────────────────────── */
+.forecast-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.forecast-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1rem 1.1rem;position:relative;overflow:hidden}
+.forecast-card::before{content:"";position:absolute;inset:0 auto 0 0;
+  width:3px;background:var(--blue)}
+.forecast-card.warn::before{background:var(--amber)}
+.forecast-card.danger::before{background:var(--red)}
+.fc-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--muted);margin-bottom:.35rem}
+.fc-value{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;line-height:1}
+.fc-sub{font-size:.77rem;color:var(--muted);margin-top:.3rem}
+.fc-arrow{font-size:1.1rem;margin-right:.2rem}
+/* Sparkline */
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:.75rem}
+.spark-bar{flex:1;border-radius:2px 2px 0 0;min-height:2px;transition:height .3s}
+.spark-bar.hist{background:var(--subtle)}
+.spark-bar.pred{background:var(--blue);opacity:.8}
+.spark-divider{width:1px;background:var(--border);height:100%;flex-shrink:0}
+/* Risk pill */
+.risk-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .65rem;
+  border-radius:999px;font-size:.73rem;font-weight:700}
+.risk-low   {background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.risk-medium{background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
+.risk-high  {background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+/* Action badge */
+.action-badge{display:inline-block;padding:.25rem .75rem;border-radius:6px;
+  font-size:.78rem;font-weight:700;margin-top:.6rem}
+.ab-boost  {background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.ab-run    {background:rgba(59,130,246,.12);color:var(--blue);border:1px solid rgba(59,130,246,.3)}
+.ab-reconsider{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+/* Model provenance tag */
+.model-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;
+  color:var(--muted);padding:.18rem .55rem;border-radius:4px;
+  background:var(--card2);border:1px solid var(--border);margin-top:.8rem}
+
+/* ── SWOT narrative stack ─────────────────────────────────────────────────── */
+.swot-grid{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem}
+.swot-cell{padding:1rem 1.2rem;border-radius:var(--r);font-size:.86rem;line-height:1.75}
+.swot-ttl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.45rem;opacity:.65}
+
+/* ── Section accordions ───────────────────────────────────────────────────── */
+details.section-accordion{border:1px solid var(--border);border-radius:var(--r);
+  margin-top:2.5rem;margin-bottom:.75rem;overflow:hidden}
+details.section-accordion[open] summary.section-header .accordion-arrow{transform:rotate(180deg)}
+summary.section-header{
+  display:flex;align-items:center;gap:.85rem;
+  padding:1.2rem 1.35rem 1.2rem 1.5rem;cursor:pointer;list-style:none;
+  background:var(--card);user-select:none;
+  border-left:3px solid var(--amber);
+}
+summary.section-header::-webkit-details-marker{display:none}
+summary.section-header:focus{outline:none}
+summary.section-header:hover{background:var(--card2)}
+.section-num{
+  font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--amber);
+  background:rgba(232,168,76,.1);border:1px solid rgba(232,168,76,.2);
+  padding:.18rem .55rem;border-radius:4px;flex-shrink:0;
+}
+.section-title{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;flex:1}
+.section-score-badge{
+  font-size:.76rem;font-weight:700;padding:.2rem .65rem;border-radius:6px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+}
+.accordion-arrow{margin-left:.5rem;transition:transform .2s;color:var(--muted);font-size:.95rem;flex-shrink:0}
+.section-body{padding:1.35rem 1.5rem}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+footer{text-align:center;padding:2rem 0 1rem;color:var(--muted);font-size:.78rem;
+  border-top:1px solid var(--border);margin-top:3rem;line-height:1.8}
+
+/* ── Print ────────────────────────────────────────────────────────────────── */
+@media print{
+  :root{--bg:#fff;--card:#f9f9f9;--card2:#f2f2f2;--border:#ddd;
+    --text:#111;--text2:#333;--muted:#555;--subtle:#aaa;--amber:#92640a}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:10.5pt;background:#fff}
+  body{max-width:100%;padding:0;color:#111}
+  .rpt-header{padding-top:1cm}
+  a{color:#1a56db}
+  button,.no-print{display:none!important}
+
+  /* KPI strip in print */
+  .kpi-strip{background:#f9f9f9;border:1px solid #ddd;padding:.5rem}
+  .kpi-chip{background:#fff!important;border-color:#ccc!important}
+  .kpi-chip::after{background:#92640a}
+
+  /* Each section on its own page */
+  .section{page-break-before:always;margin-top:1.5cm}
+  .exec{page-break-before:auto;margin-top:0}
+  .exec-section-label{page-break-before:auto}
+  details.section-accordion{page-break-before:always;margin-top:1.5cm;
+    border:none!important;overflow:visible}
+  details.section-accordion[open],.section-body{display:block!important}
+  summary.section-header{
+    background:#f2f2f2!important;border-bottom:1px solid #ccc;
+    border-left:3px solid #92640a!important;
+  }
+
+  /* Cards to greyscale */
+  .card,.exec-card,.score-item,.stat-box,.qw-card,.opp-card,.rec-card,.cwv-box{
+    background:#f9f9f9!important;border-color:#ccc!important}
+  .info-table td:first-child,.cite-table th,.comp-table th,.fix-table th,
+  .subsec-title+*,.ba-before,.ba-after{background:#f2f2f2!important}
+
+  /* Remove coloured left borders — replace with grey */
+  .sec-hdr{border-left-color:#92640a}
+  .opp-card{border-top-color:#999}
+  .ba-before{border-left-color:#999}
+  .ba-after{border-left-color:#555}
+
+  /* Pills / badges in greyscale */
+  .pill{background:#eee!important;color:#333!important;border-color:#bbb!important}
+  .effort-low,.effort-med,.effort-high{background:#eee!important;color:#333!important}
+
+  /* SVG rings — keep stroke */
+  font-size:10.5pt;line-height:1.4;
+
+  /* Force ALL details content to display — key fix for blank sections */
+  details > :not(summary){display:block!important}
+  details summary::marker,details summary::-webkit-details-marker{display:none}
+
+  /* Dark-background SVGs (brain maps, heatmaps) — hide rather than print black-on-white */
+  svg[style*="#060d1a"],svg[style*="#0d1829"],
+  .brain-map-wrap svg,
+  .reels-heatmap{display:none!important}
+
+  /* Fix score-ring SVG tracks that are dark */
+  circle[stroke="#2a2a2a"]{stroke:#ddd!important}
+
+  /* Dark inline colour chips → greyscale */
+  [style*="background:#0f172a"],[style*="background:#1e1e1e"],
+  [style*="background:#131313"],[style*="background:#111827"],
+  [style*="background:#0d1117"],[style*="background:#060d1a"],
+  [style*="background:#1a1a1a"],[style*="background:#141414"]{
+    background:#f3f4f6!important;color:#111!important}
+
+  /* Amber/green accent text that washes out on white */
+  [style*="color:#e8a84c"]{color:#92640a!important}
+  [style*="color:#f59e0b"]{color:#92640a!important}
+  [style*="color:#22c55e"]{color:#15803d!important}
+  [style*="color:#3b82f6"]{color:#1d4ed8!important}
+  [style*="color:#ef4444"]{color:#b91c1c!important}
+}
+</style>
+</head>
+<body>
+
+{# ── convenience macros ────────────────────────────────────────────────────── #}
+{% macro ps_ring(score, color, device) %}
+{% set circ = 283 %}
+{% set filled = ((score or 0) / 100 * circ) | round | int %}
+{% set offset = circ - filled %}
+<div class="ps-circle">
+  <div class="ps-ring-wrap">
+    <svg class="ps-ring-svg" width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="#2a2a2a" stroke-width="8"/>
+      <circle cx="50" cy="50" r="45" fill="none" stroke="{{ color }}" stroke-width="8"
+        stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ offset }}"
+        stroke-linecap="round"/>
+    </svg>
+    <div class="ps-ring-num" style="color:{{ color }}">{{ score or '—' }}</div>
+  </div>
+  <div class="ps-device">{{ device }}</div>
+</div>
+{% endmacro %}
+
+{% macro effort_badge(effort) %}
+{% set e = (effort or '') | lower %}
+<span class="effort {% if e == 'low' %}effort-low{% elif e == 'med' or e == 'medium' %}effort-med{% else %}effort-high{% endif %}">
+  {{ effort or '—' }}
+</span>
+{% endmacro %}
+
+{% macro check_icon(ok) %}
+{% if ok %}<span class="ci ci-ok">✓</span>{% else %}<span class="ci ci-bad">✗</span>{% endif %}
+{% endmacro %}
+
+{# rec_impact: renders a recommendation item — handles both plain string and new dict format #}
+{% macro rec_impact(item) %}
+{% if item is mapping %}
+  {% set fix_text = item.fix | default('') %}
+  {% set metric = item.impact_metric | default('') %}
+  {% set estimate = item.impact_estimate | default(item.estimated_impact | default('')) %}
+  {% set time_to = item.time_to_see_results | default('') %}
+  {% set conf = (item.confidence | default('')) | lower %}
+  {{ fix_text }}
+  <div class="impact-line">
+    {% if estimate %}
+      <span class="impact-pct">{{ estimate }}</span>
+    {% else %}
+      <span class="impact-pct" style="color:var(--muted)">Impact: to be measured</span>
+    {% endif %}
+    {% if metric %}<span class="impact-metric"> · {{ metric }}</span>{% endif %}
+  </div>
+  {% if time_to %}
+  <div class="impact-time">⏱ {{ time_to }}</div>
+  {% endif %}
+  {% if conf %}
+  <div class="conf-dots">
+    {% if conf == 'high' %}
+      <span style="color:var(--green)">●●●</span><span style="color:var(--green);font-size:.72rem">High confidence</span>
+    {% elif conf == 'medium' %}
+      <span style="color:var(--amber)">●●</span><span style="color:var(--muted)">○</span><span style="color:var(--amber);font-size:.72rem">Medium confidence</span>
+    {% else %}
+      <span style="color:var(--red)">●</span><span style="color:var(--muted)">○○</span><span style="color:var(--red);font-size:.72rem">Low confidence</span>
+    {% endif %}
+    <span class="conf-tooltip" title="Based on industry benchmarks for Indian D2C brands">ⓘ</span>
+  </div>
+  {% endif %}
+{% else %}
+  {{ item }}
+{% endif %}
+{% endmacro %}
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# REPORT HEADER                                                               #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% set ring_circ = 283 %}
+{% set ring_filled = (overall_health / 100 * ring_circ) | round | int %}
+{% set ring_offset = ring_circ - ring_filled %}
+
+<header class="rpt-header">
+  <div>
+    <div class="rpt-eyebrow">Brand Intelligence Report</div>
+    <div class="rpt-brand">{{ brand_name }}</div>
+    <div class="rpt-title">Full-Spectrum Brand Audit</div>
+    <div class="rpt-meta">
+      <span>{{ generated_at }}</span>
+      {% if url %}<span><a href="{{ url }}" target="_blank">{{ url }}</a></span>{% endif %}
+      {% if platform %}<span>Platform: <strong>{{ platform | title }}</strong></span>{% endif %}
+      {% if total_time %}<span>{{ total_time }}s scan time</span>{% endif %}
+    </div>
+  </div>
+  <div class="health-ring">
+    <div class="ring-wrap">
+      <svg class="ring-svg" width="130" height="130" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#2a2a2a" stroke-width="7"/>
+        <circle cx="50" cy="50" r="45" fill="none" stroke="{{ health_color }}"
+          stroke-width="7" stroke-dasharray="{{ ring_circ }}"
+          stroke-dashoffset="{{ ring_offset }}" stroke-linecap="round"/>
+      </svg>
+      <div class="ring-num" style="color:{{ health_color }}">{{ overall_health }}</div>
+    </div>
+    <div class="ring-label">Health Score</div>
+    <div style="text-align:center;font-size:.68rem;color:var(--muted);margin-top:.5rem">
+      Avg D2C brand: <span style="color:var(--text2);font-weight:600">54</span>/100
+    </div>
+  </div>
+</header>
+
+{# ── KPI Strip ───────────────────────────────────────────────────────────── #}
+<div class="kpi-strip">
+  <div class="kpi-chip">
+    <div class="kpi-chip-label">Overall Score</div>
+    <div class="kpi-chip-val" style="color:{{ health_color }}">{{ overall_health }}<span style="font-size:.75rem;font-weight:500;color:var(--muted)">/100</span></div>
+    <div class="kpi-chip-sub">Brand health</div>
+  </div>
+  <div class="kpi-chip">
+    <div class="kpi-chip-label">Sections Analysed</div>
+    <div class="kpi-chip-val">{{ scorecard_10 | length if scorecard_10 else '10' }}</div>
+    <div class="kpi-chip-sub">Audit dimensions</div>
+  </div>
+  <div class="kpi-chip">
+    <div class="kpi-chip-label">Priority Fixes</div>
+    <div class="kpi-chip-val" style="color:var(--amber)">{{ (priority_recs.red | length + priority_recs.yellow | length + priority_recs.green | length) if priority_recs else '—' }}</div>
+    <div class="kpi-chip-sub">Ranked by impact</div>
+  </div>
+  <div class="kpi-chip">
+    <div class="kpi-chip-label">Generated</div>
+    <div class="kpi-chip-val" style="font-size:.95rem;font-weight:700;letter-spacing:0">{{ generated_at }}</div>
+    <div class="kpi-chip-sub">{{ platform | title if platform else 'D2C' }} brand</div>
+  </div>
+</div>
+
+{% if one_thing_banner %}{{ one_thing_banner | safe }}{% endif %}
+{% if changes_banner %}{{ changes_banner | safe }}{% endif %}
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# EXECUTIVE SUMMARY                                                           #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% if top_wins or top_gaps %}
+<div class="exec-section-label">Executive Summary</div>
+<div class="exec">
+  <div class="exec-card wins">
+    <div class="exec-ttl wins">Top Strengths</div>
+    <ul class="exec-list wins">
+      {% for w in top_wins %}<li>{{ w }}</li>{% endfor %}
+      {% if not top_wins %}<li style="color:var(--muted)">No data</li>{% endif %}
+    </ul>
+  </div>
+  <div class="exec-card gaps">
+    <div class="exec-ttl gaps">Priority Gaps</div>
+    <ul class="exec-list gaps">
+      {% for g in top_gaps %}<li>{{ g }}</li>{% endfor %}
+      {% if not top_gaps %}<li style="color:var(--muted)">No data</li>{% endif %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# 30-DAY ACTION ROADMAP                                                        #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{% if roadmap and (roadmap.week_1 or roadmap.week_2_3 or roadmap.week_4) %}
+<details class="section-accordion" open style="margin-top:1.5rem">
+  <summary class="section-header" style="background:linear-gradient(135deg,#0d1f3c,#0a1628)">
+    <span class="section-num" style="color:var(--amber)">📅</span>
+    <span class="section-title">30-Day Action Roadmap</span>
+    <span class="section-score-badge" style="color:var(--amber);border-color:rgba(245,158,11,.3)">Hand to your team Monday</span>
+    <span class="accordion-arrow" style="color:var(--amber)">▾</span>
+  </summary>
+  <div class="section-body">
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.55">
+    Every task below is drawn directly from your audit findings. The first week prioritises zero-risk quick wins
+    that require no development — your team can start tomorrow.
+  </p>
+
+  {% set _weeks = [
+    ("Week 1 — Quick Wins", "Day 1–7", roadmap.week_1 or [], "#22c55e"),
+    ("Week 2–3 — Medium Effort", "Day 8–21", roadmap.week_2_3 or [], "#3b82f6"),
+    ("Week 4 — Foundation", "Day 22–30", roadmap.week_4 or [], "#a78bfa"),
+  ] %}
+
+  {% for week_label, week_range, tasks, week_color in _weeks %}
+  {% if tasks %}
+  <div style="margin-bottom:1.5rem">
+    <div style="display:flex;align-items:baseline;gap:.6rem;margin-bottom:.6rem">
+      <span style="font-size:.78rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.08em;color:{{ week_color }}">{{ week_label }}</span>
+      <span style="font-size:.7rem;color:var(--muted)">{{ week_range }}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      {% for t in tasks %}
+      {% set task_text = t.task if t is mapping else t %}
+      {% set task_days = t.days if t is mapping else '' %}
+      {% set task_effort = t.effort if t is mapping else '' %}
+      {% set task_impact = t.impact if t is mapping else '' %}
+      {% set task_agent = t.agent if t is mapping else '' %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;
+        padding:.8rem 1rem;border-left:3px solid {{ week_color }}">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+          <div style="flex:1;min-width:0">
+            {% if task_days %}
+            <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;
+              letter-spacing:.07em;color:{{ week_color }};margin-bottom:.25rem">{{ task_days }}</div>
+            {% endif %}
+            <div style="font-size:.87rem;font-weight:500;line-height:1.5;color:var(--text)">{{ task_text }}</div>
+          </div>
+          <div style="flex-shrink:0;text-align:right;display:flex;flex-direction:column;gap:.25rem">
+            {% if task_impact %}
+            <span style="font-size:.75rem;font-weight:700;color:var(--green)">{{ task_impact }}</span>
+            {% endif %}
+            {% if task_effort %}
+            <span style="font-size:.7rem;color:var(--muted)">⏱ {{ task_effort }}</span>
+            {% endif %}
+          </div>
+        </div>
+        {% if task_agent %}
+        <div style="margin-top:.35rem">
+          <span style="font-size:.67rem;color:var(--muted);background:var(--card);
+            border:1px solid var(--border);border-radius:4px;padding:.1rem .4rem">
+            {{ task_agent }}
+          </span>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+  </div>
+</details>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 1: BRAND BASICS                                                     #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:brand_basics -->
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Brand Basics</span>
+    <span class="section-score-badge" style="color:var(--muted)">—</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  <div class="card">
+    <table class="info-table">
+      <tr><td>Brand</td><td>{{ bb.brand_name | default('—') }}</td></tr>
+      <tr><td>Founded</td>
+        <td>{{ bb.founding_year | default('—') }}{% if bb.hq %}, {{ bb.hq }}{% endif %}</td></tr>
+      {% if bb_ceo and bb_ceo != 'Not found publicly' %}
+      <tr><td>CEO</td><td>{{ bb_ceo }}</td></tr>
+      {% elif bb.founders %}
+      <tr><td>Founders</td><td>{{ bb.founders | join(', ') }}</td></tr>
+      {% endif %}
+      {% if bb_parent_company and bb_parent_company not in ('Not found publicly', 'Independent') %}
+      <tr><td>Parent Company</td><td>{{ bb_parent_company }}</td></tr>
+      {% endif %}
+      {% if bb_revenue_range and bb_revenue_range != 'Not found publicly' %}
+      <tr><td>Revenue</td><td><strong>{{ bb_revenue_range }}</strong>{% if bb_yoy_growth and bb_yoy_growth != 'Not found publicly' %} <span style="color:var(--green);font-size:.82rem">{{ bb_yoy_growth }}</span>{% endif %}</td></tr>
+      {% elif bb.revenue_range and bb.revenue_range != 'Not found publicly' %}
+      <tr><td>Revenue Range</td><td>{{ bb.revenue_range }}</td></tr>
+      {% endif %}
+      {% if bb_store_count and bb_store_count != 'Not found publicly' %}
+      <tr><td>Physical Stores</td><td>{{ bb_store_count }}</td></tr>
+      {% endif %}
+      {% if bb.funding_stage and bb.funding_stage != 'Not found publicly' %}
+      <tr><td>Funding Stage</td><td>{{ bb.funding_stage }}{% if bb_valuation and bb_valuation != 'Not found publicly' %} · Valuation: {{ bb_valuation }}{% endif %}</td></tr>
+      {% endif %}
+      {% if bb.countries_of_operation %}
+      <tr><td>Markets</td><td>{{ bb.countries_of_operation | join(', ') }}</td></tr>
+      {% endif %}
+      {% if bb.core_categories %}
+      <tr><td>Core Categories</td>
+        <td>{{ bb.core_categories | join(' · ') }}</td></tr>
+      {% endif %}
+      {% if bb.target_audience %}
+      <tr><td>Target Audience</td><td>{{ bb.target_audience }}</td></tr>
+      {% endif %}
+      {% if bb.brand_positioning %}
+      <tr><td>Positioning</td><td>{{ bb.brand_positioning }}</td></tr>
+      {% endif %}
+      {% if bb.tone_of_voice %}
+      <tr><td>Tone of Voice</td><td>{{ bb.tone_of_voice }}</td></tr>
+      {% endif %}
+      {% if bb.social_channels %}
+      <tr><td>Social Presence</td>
+        <td>{{ bb.social_channels | dictsort | map(attribute=1) | join(' · ') }}</td></tr>
+      {% endif %}
+    </table>
+  </div>
+
+  {% if bb.key_strengths %}
+  <div class="subsec" style="margin-top:1rem">
+    <div class="subsec-title">Key Strengths</div>
+    <ul class="check-list">
+      {% for s in bb.key_strengths %}
+      <li><span class="ci ci-ok">✓</span><span>{{ s }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  </div>
+</details>
+<!-- /SECTION:brand_basics -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 2: CONTENT + CATALOG                                                #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:content_catalog -->
+{% set _s2_score = (cc.pdp_quality_score or 0) | int %}
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Content &amp; Catalog</span>
+    {{ trend_content | safe }}
+    {% if sparklines.content %}{{ sparklines.content | safe }}&nbsp;{% endif %}
+    <span class="section-score-badge" style="color:{{ '#22c55e' if _s2_score >= 7 else ('#f59e0b' if _s2_score >= 5 else '#ef4444') }}">{{ _s2_score }}/10</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# — PDP Scorecard — #}
+  <div class="subsec-title">PDP Quality Scorecard</div>
+  <div class="score-grid">
+    {% for label, val, bm_key in [
+        ('PDP Quality',    cc.pdp_quality_score, 'pdp_quality'),
+        ('Headline Clarity', cc.headline_clarity, ''),
+        ('CTA Clarity',    cc.cta_clarity,        ''),
+        ('Homepage Score', cc.homepage_score,     'homepage'),
+    ] %}
+    {% set v = (val or 0) | int %}
+    {% set col = "#22c55e" if v >= 7 else ("#f59e0b" if v >= 5 else "#ef4444") %}
+    <div class="score-item">
+      <div class="score-item-label">{{ label }}</div>
+      <div class="score-item-val" style="color:{{ col }}">{{ v }}<span style="font-size:.75rem;color:var(--muted);font-weight:400">/10</span></div>
+      {% if bm_key %}{{ bm_chip(bm_key, v) | safe }}{% endif %}
+    </div>
+    {% endfor %}
+    {% if cc.benefit_vs_feature %}
+    <div class="score-item">
+      <div class="score-item-label">Benefit vs Feature</div>
+      <div style="font-size:.88rem;font-weight:600;margin-top:.1rem">{{ cc.benefit_vs_feature }}</div>
+    </div>
+    {% endif %}
+    <div class="score-item">
+      <div class="score-item-label">Social Proof on PDP</div>
+      <div style="margin-top:.1rem">
+        {% if cc.social_proof_present %}<span class="pill pill-green">✓ Present</span>
+        {% else %}<span class="pill pill-red">✗ Missing</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {# — Trust signals — #}
+  {% if cc.trust_signals %}
+  <div style="margin-bottom:.85rem">
+    <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.4rem">Trust Signals</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem">
+      {% for t in cc.trust_signals %}
+      <span class="pill pill-blue">{{ t }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# — PDP Strengths & Weaknesses — #}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    {% if cc.pdp_strengths %}
+    <div>
+      <div class="subsec-title">PDP Strengths</div>
+      <ul class="check-list">
+        {% for s in cc.pdp_strengths %}
+        <li><span class="ci ci-ok">✓</span><span>{{ s }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if cc.pdp_weaknesses %}
+    <div>
+      <div class="subsec-title">PDP Weaknesses</div>
+      <ul class="check-list">
+        {% for w in cc.pdp_weaknesses %}
+        <li><span class="ci ci-warn">⚠</span><span>{{ w }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  {# — Before / After copy rewrite — #}
+  {% if cc.rewritten_headline or cc.rewritten_description %}
+  <div class="subsec" style="margin-top:1.25rem">
+    <div class="subsec-title">Copy Rewrite — Headline &amp; PDP Description</div>
+    <div class="ba-wrap">
+      <div class="ba-box ba-before">
+        <div class="ba-label">Before</div>
+        <div class="ba-text" style="font-size:.82rem;font-style:normal;color:#c4a0a0">
+          Feature-first copy: "micro-dobby weave", "2-ply Egyptian cotton",
+          "available in 12 colours" — describes the product, not the outcome.
+        </div>
+      </div>
+      <div class="ba-box ba-after">
+        <div class="ba-label">After</div>
+        {% if cc.rewritten_headline %}
+        <div style="font-weight:700;margin-bottom:.4rem;color:var(--green)">{{ cc.rewritten_headline }}</div>
+        {% endif %}
+        {% if cc.rewritten_description %}
+        <div class="ba-text" style="font-size:.82rem;color:#90c4a0">{{ cc.rewritten_description }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# — Top 3 improvements — #}
+  {% if cc.top_3_improvements %}
+  <div class="subsec" style="margin-top:1.25rem">
+    <div class="subsec-title">Top 3 Content Improvements</div>
+    <div class="qw-list">
+      {% for item in cc.top_3_improvements %}
+      {% set fix_text = item.fix if item is mapping else item %}
+      {% set effort = item.effort if item is mapping else '' %}
+      <div class="qw-card">
+        <div class="qw-num">{{ loop.index }}</div>
+        <div class="qw-body">{{ rec_impact(item) }}
+          <div style="margin-top:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+            {% if effort %}{{ effort_badge(effort) }}{% endif %}
+            <button class="ap-btn" data-finding="{{ fix_text | e }}" onclick="getActionPlan(this)">&#8594; Get Action Plan</button>
+            <div class="ap-result" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# — Audited Product Pages (source links) — #}
+  {% if cc_product_urls %}
+  <div style="margin-top:1rem;padding:.75rem 1rem;background:var(--card2);
+    border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--muted)">
+    <span style="font-weight:600;color:var(--text)">Audited Product Pages:</span>
+    {% for pu in cc_product_urls[:5] %}
+    &nbsp;<a href="{{ pu }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ PDP {{ loop.index }}</a>{% if not loop.last %} &nbsp;·&nbsp;{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  </div>
+</details>
+<!-- /SECTION:content_catalog -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 3: PERFORMANCE ADS                                                  #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:performance_ads -->
+{% set _s3_score = (pa.hook_strength_score or 0) | int %}
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Performance &amp; Ads</span>
+    {{ trend_ads | safe }}
+    {% if sparklines.ads %}{{ sparklines.ads | safe }}&nbsp;{% endif %}
+    <span class="section-score-badge" style="color:{{ '#22c55e' if _s3_score >= 7 else ('#f59e0b' if _s3_score >= 5 else '#ef4444') }}">{{ _s3_score }}/10 hook</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# — Top stats — #}
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--blue)">{{ pa.estimated_active_ads | default('—') }}</div>
+      <div class="stat-label">Active Ads</div>
+    </div>
+    <div class="stat-box">
+      {% set hs = (pa.hook_strength_score or 0) %}
+      {% set hc = "#22c55e" if hs >= 7 else ("#f59e0b" if hs >= 5 else "#ef4444") %}
+      <div class="stat-num" style="color:{{ hc }}">{{ hs }}<span style="font-size:.9rem;color:var(--muted);font-weight:400">/10</span></div>
+      <div class="stat-label">Hook Strength</div>
+      {{ bm_chip('hook_strength', hs) | safe }}
+    </div>
+    <div class="stat-box">
+      {% set cs = (pa.cta_consistency or 0) %}
+      {% set cc2 = "#22c55e" if cs >= 7 else ("#f59e0b" if cs >= 5 else "#ef4444") %}
+      <div class="stat-num" style="color:{{ cc2 }}">{{ cs }}<span style="font-size:.9rem;color:var(--muted);font-weight:400">/10</span></div>
+      <div class="stat-label">CTA Consistency</div>
+    </div>
+  </div>
+
+  {# — Funnel coverage — #}
+  {% if funnel %}
+  <div style="margin-bottom:1rem">
+    <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.4rem">Funnel Coverage</div>
+    <div class="funnel-row">
+      {% for stage, active in [('Awareness', funnel.get('awareness')), ('Consideration', funnel.get('consideration')), ('Conversion', funnel.get('conversion'))] %}
+      <span class="ftag {% if active %}ftag-on{% else %}ftag-off{% endif %}">
+        {% if active %}✓{% else %}✗{% endif %} {{ stage }}
+      </span>
+      {% endfor %}
+      <span class="ftag {% if pa.retargeting_signals %}ftag-on{% else %}ftag-off{% endif %}">
+        {% if pa.retargeting_signals %}✓{% else %}✗{% endif %} Retargeting
+      </span>
+    </div>
+  </div>
+  {% endif %}
+
+  {# — Creative format breakdown — #}
+  {% if ad_formats %}
+  <div class="subsec-title">Creative Format Breakdown</div>
+  <div class="fmt-bars" style="margin-bottom:1.1rem">
+    {% for f in ad_formats %}
+    {% if f.pct %}
+    <div class="fmt-row">
+      <div class="fmt-label">{{ f.label }}</div>
+      <div class="fmt-track">
+        <div class="fmt-fill" style="width:{{ f.pct }}%;background:{{ f.color }}"></div>
+      </div>
+      <div class="fmt-pct" style="color:{{ f.color }}">{{ f.pct }}%</div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Best performing — #}
+  {% if pa.best_performing_creative_type %}
+  <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;
+    padding:.75rem 1rem;font-size:.85rem;margin-bottom:1.1rem;border-left:3px solid var(--blue)">
+    <span style="font-weight:700;color:var(--blue)">Best Performing: </span>{{ pa.best_performing_creative_type }}
+  </div>
+  {% endif %}
+
+  {# — Sample headlines — #}
+  {% if sample_headlines %}
+  <div class="subsec-title">Sample Ad Headlines</div>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem">
+    {% for h in sample_headlines %}
+    <span style="background:var(--card2);border:1px solid var(--border);border-radius:6px;
+      padding:.25rem .7rem;font-size:.81rem;font-style:italic">"{{ h }}"</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Top 3 quick wins — #}
+  {% if pa.top_3_ad_quick_wins %}
+  <div class="subsec-title">Top 3 Ad Quick Wins</div>
+  <div class="qw-list">
+    {% for item in pa.top_3_ad_quick_wins %}
+    {% set fix_text = item.fix if item is mapping else item %}
+    {% set effort = item.effort if item is mapping else '' %}
+    <div class="qw-card">
+      <div class="qw-num">{{ loop.index }}</div>
+      <div class="qw-body">{{ rec_impact(item) }}
+        <div style="margin-top:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          {% if effort %}{{ effort_badge(effort) }}{% endif %}
+          <button class="ap-btn" data-finding="{{ fix_text | e }}" onclick="getActionPlan(this)">&#8594; Get Action Plan</button>
+          <div class="ap-result" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Meta Ads Library link — #}
+  {% if meta_ads_library_url %}
+  <div style="margin-bottom:1rem;font-size:.83rem">
+    {{ linkify(meta_ads_library_url, '↗ View active ads in Meta Ad Library') | safe }}
+  </div>
+  {% endif %}
+
+  {# — Suggested angles — #}
+  {% if pa.suggested_ad_angles %}
+  <div class="subsec" style="margin-top:1.1rem">
+    <div class="subsec-title">Suggested Content Angles</div>
+    <ul class="check-list">
+      {% for a in pa.suggested_ad_angles %}
+      <li><span class="ci" style="color:var(--blue)">→</span><span>{{ a }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  </div>
+</details>
+<!-- /SECTION:performance_ads -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 4: GEO VISIBILITY                                                   #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:geo_visibility -->
+{% set _s4_score = (geo.geo_score or 0) | int %}
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">GEO &amp; AI Visibility</span>
+    {{ trend_geo | safe }}
+    {% if sparklines.geo %}{{ sparklines.geo | safe }}&nbsp;{% endif %}
+    <span class="section-score-badge" style="color:{{ '#22c55e' if _s4_score >= 70 else ('#f59e0b' if _s4_score >= 45 else '#ef4444') }}">{{ _s4_score }}/100</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# — Brand Health Pulse (sparkline + delta) — #}
+  {% if sparklines.geo or pulse_labels.geo %}
+  <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;
+    padding:.55rem .9rem;background:var(--card2);border:1px solid var(--border);border-radius:8px;
+    font-size:.75rem;color:var(--muted)">
+    <span style="font-weight:600">Brand Health Pulse</span>
+    {% if sparklines.geo %}{{ sparklines.geo | safe }}{% endif %}
+    {% if pulse_labels.geo %}{{ pulse_labels.geo | safe }}{% endif %}
+  </div>
+  {% endif %}
+
+  {# — GEO score + likelihood — #}
+  {% set gs = (geo.geo_score or 0) | int %}
+  {% set gc = "#22c55e" if gs >= 70 else ("#f59e0b" if gs >= 45 else "#ef4444") %}
+  <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.25rem">
+    <div style="text-align:center">
+      <div style="font-size:3rem;font-weight:900;color:{{ gc }};line-height:1">{{ gs }}</div>
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">/100 GEO Score</div>
+      {{ bm_chip('geo_score', gs) | safe }}
+    </div>
+    <div>
+      <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.3rem">AI Citation Likelihood</div>
+      {% set lk = geo.ai_citation_likelihood | default('') %}
+      {% set lc = "pill-green" if lk|lower == "high" else ("pill-amber" if lk|lower == "medium" else "pill-red") %}
+      <span class="pill {{ lc }}" style="font-size:.88rem;padding:.3rem .85rem">{{ lk or '—' }}</span>
+      {% if ai_vis_pct is not none %}
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.4rem">
+        AI simulated visibility: <strong style="color:var(--text)">{{ ai_vis_pct }}%</strong> of queries
+      </div>
+      {% endif %}
+      {% if geo.ai_citation_likelihood_reason %}
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.35rem;max-width:480px;line-height:1.5">
+        {{ geo.ai_citation_likelihood_reason }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# — AI citation table — #}
+  {% if geo_citation_rows %}
+  <div class="subsec-title">AI Citation by Query Type</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.1rem">
+    <table class="cite-table">
+      <thead>
+        <tr>
+          <th>Query</th>
+          <th style="width:130px">Cited?</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in geo_citation_rows %}
+        <tr>
+          <td>{{ row.query }}</td>
+          <td>
+            {% if row.status == 'yes' %}
+            <span class="cite-status cs-yes">✅ Yes</span>
+            {% elif row.status == 'partial' %}
+            <span class="cite-status cs-partial">⚠️ Partial</span>
+            {% else %}
+            <span class="cite-status cs-no">❌ No</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {# — Schema checklist — #}
+  <div class="subsec-title">Schema Markup Audit</div>
+  <div class="schema-grid" style="margin-bottom:1.1rem">
+    {% for s in schema_checklist %}
+    <div class="schema-item">
+      {% if s.status == 'found' %}
+      <span class="si-icon" style="color:var(--green)">✓</span>
+      <span style="color:var(--text)">{{ s.name }}</span>
+      {% elif s.status == 'missing' %}
+      <span class="si-icon" style="color:var(--red)">✗</span>
+      <span style="color:var(--muted)">{{ s.name }}</span>
+      {% else %}
+      <span class="si-icon" style="color:var(--subtle)">–</span>
+      <span style="color:var(--subtle)">{{ s.name }}</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {# — GEO roadmap — #}
+  {% if geo.geo_improvement_roadmap %}
+  <div class="subsec-title">90-Day GEO Improvement Roadmap</div>
+  <div class="roadmap">
+    {% for step in geo.geo_improvement_roadmap %}
+    {% set fix_text = step.fix if step is mapping else step %}
+    {% set effort = step.effort if step is mapping else '' %}
+    <div class="rm-step">
+      <div class="rm-n">{{ loop.index }}</div>
+      <div style="flex:1">{{ rec_impact(step) }}
+        <div style="margin-top:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          {% if effort %}{{ effort_badge(effort) }}{% endif %}
+          <button class="ap-btn" data-finding="{{ fix_text | e }}" onclick="getActionPlan(this)">&#8594; Get Action Plan</button>
+          <div class="ap-result" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Data Sources — #}
+  <div style="margin-top:1rem;padding:.65rem 1rem;background:var(--card2);
+    border:1px solid var(--border);border-radius:8px;font-size:.77rem;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center">
+    <span style="font-weight:600;color:var(--text)">Sources:</span>
+    {% if geo_wikipedia_url %}
+    <a href="{{ geo_wikipedia_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Wikipedia</a>
+    {% endif %}
+    {% if res_google_trends_url %}
+    <a href="{{ res_google_trends_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Google Trends (IN)</a>
+    {% endif %}
+  </div>
+
+  </div>
+</details>
+<!-- /SECTION:geo_visibility -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 5: STORE + CRO                                                      #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:store_cro -->
+{% set _s5_score = mobile_score | int %}
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Store &amp; CRO</span>
+    {{ trend_store | safe }}
+    {% if sparklines.store %}{{ sparklines.store | safe }}&nbsp;{% endif %}
+    <span class="section-score-badge" style="color:{{ '#22c55e' if _s5_score >= 80 else ('#f59e0b' if _s5_score >= 50 else '#ef4444') }}">{{ _s5_score }}/100 mobile</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# — PageSpeed circles — #}
+  <div class="subsec-title">PageSpeed Scores</div>
+  <div class="ps-row" style="margin-bottom:1.25rem">
+    <div>
+      {{ ps_ring(mobile_score, mobile_score | ps_hex, 'Mobile') }}
+      {{ bm_chip('mobile_pagespeed', mobile_score) | safe }}
+      <div style="margin-top:.4rem;font-size:.78rem">{{ linkify(pagespeed_report_url, '↗ Full PageSpeed Report') | safe }}</div>
+    </div>
+    {{ ps_ring(desktop_score, desktop_score | ps_hex, 'Desktop') }}
+    <div style="flex:1;min-width:200px">
+      <div class="cwv-row">
+        {% for label, val in [('LCP', lcp), ('CLS', cls), ('INP / FID', inp)] %}
+        <div class="cwv-box">
+          <div class="cwv-val">{{ val | default('—') }}</div>
+          <div class="cwv-lbl">{{ label }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if cro.platform_detected %}
+      <div style="font-size:.8rem;color:var(--muted)">
+        Platform: <strong style="color:var(--text)">{{ cro.platform_detected }}</strong>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# — Funnel friction — #}
+  {% if cro.funnel_friction_points %}
+  <div class="subsec-title">Conversion Funnel Issues</div>
+  <ul class="check-list" style="margin-bottom:1.1rem">
+    {% for p in cro.funnel_friction_points %}
+    <li><span class="ci ci-warn">⚠</span><span>{{ p }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {# — Top 5 CRO fixes — #}
+  {% if cro.top_5_cro_fixes %}
+  <div class="subsec-title">Top 5 CRO Fixes</div>
+  <div class="qw-list" style="margin-bottom:1.1rem">
+    {% for f in cro.top_5_cro_fixes %}
+    {% set fix_text = f.fix if f is mapping else f %}
+    {% set effort = f.effort if f is mapping else '' %}
+    <div class="qw-card">
+      <div class="qw-num">{{ loop.index }}</div>
+      <div class="qw-body">{{ rec_impact(f) }}
+        <div style="margin-top:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          {% if effort %}{{ effort_badge(effort) }}{% endif %}
+          <button class="ap-btn" data-finding="{{ fix_text | e }}" onclick="getActionPlan(this)">&#8594; Get Action Plan</button>
+          <div class="ap-result" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Cart abandonment signals — #}
+  {% if cro.cart_abandonment_signals %}
+  <div class="subsec-title">Cart Abandonment Signals</div>
+  <ul class="check-list" style="margin-bottom:1.1rem">
+    {% for s in cro.cart_abandonment_signals %}
+    <li><span class="ci ci-bad">✗</span><span>{{ s }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {# — App recommendations — #}
+  {% if cro.shopify_app_recommendations %}
+  <div class="subsec-title">Recommended Apps</div>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+    {% for app in cro.shopify_app_recommendations %}
+    <span class="pill pill-blue">{{ app }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — CRO signals summary — #}
+  {% if cro_signals %}
+  <div class="subsec" style="margin-top:1rem">
+    <div class="subsec-title">CRO Signals Present</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+      {% if cro_signals.email_capture %}<span class="pill pill-green">✓ Email Capture</span>{% endif %}
+      {% if cro_signals.sticky_atc %}<span class="pill pill-green">✓ Sticky ATC</span>{% endif %}
+      {% if cro_signals.cross_sell %}<span class="pill pill-green">✓ Cross-sell</span>{% endif %}
+      {% if cro_signals.size_guide_detected %}<span class="pill pill-green">✓ Size Guide</span>{% endif %}
+      {% if cro_signals.wishlist_detected %}<span class="pill pill-green">✓ Wishlist</span>{% endif %}
+      {% if cro_signals.loyalty_detected %}<span class="pill pill-green">✓ Loyalty Program</span>{% endif %}
+      {% if cro_signals.whatsapp_detected %}<span class="pill pill-green">✓ WhatsApp Commerce</span>{% endif %}
+      {% for crm in (cro_signals.email_crm_platforms or []) %}<span class="pill pill-blue">📧 {{ crm }}</span>{% endfor %}
+      {% for tw in (cro_signals.trust_signals or []) %}<span class="pill pill-blue">{{ tw }}</span>{% endfor %}
+      {% for po in (cro_signals.payment_options or []) %}<span class="pill pill-muted">{{ po }}</span>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# — UX Audit — #}
+  {% if cro_ux_audit %}
+  <div class="subsec" style="margin-top:1rem">
+    <div class="subsec-title">UX Quality Audit</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.55rem">
+      {% for label, val in [
+        ('Hero CTA', cro_ux_audit.hero_cta_clarity),
+        ('Search & Filter', cro_ux_audit.search_filter_quality),
+        ('Mobile Navigation', cro_ux_audit.mobile_nav_quality),
+        ('Product Images', cro_ux_audit.pdp_image_quality),
+        ('Reviews', cro_ux_audit.reviews_integration),
+      ] %}
+      {% if val %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.6rem .85rem">
+        <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.25rem">{{ label }}</div>
+        <div style="font-size:.8rem;color:var(--text)">{{ val }}</div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# — Omnichannel UX — #}
+  {% if cro_omnichannel %}
+  <div class="subsec" style="margin-top:1rem">
+    <div class="subsec-title">Omnichannel Signals</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.45rem">
+      {% if cro_omnichannel.whatsapp_commerce and cro_omnichannel.whatsapp_commerce != 'Not detected' %}
+      <span class="pill pill-green">💬 WhatsApp: {{ cro_omnichannel.whatsapp_commerce }}</span>
+      {% endif %}
+      {% if cro_omnichannel.email_crm_platform and cro_omnichannel.email_crm_platform != 'Not detected' %}
+      <span class="pill pill-blue">📧 CRM: {{ cro_omnichannel.email_crm_platform }}</span>
+      {% endif %}
+      {% if cro_omnichannel.loyalty_program == 'Detected' %}
+      <span class="pill pill-green">⭐ Loyalty Program</span>
+      {% endif %}
+      {% if cro_omnichannel.post_purchase_flow %}
+      <span class="pill pill-muted">📦 Post-purchase: {{ cro_omnichannel.post_purchase_flow | truncate(40) }}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  </div>
+</details>
+<!-- /SECTION:store_cro -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 6: COMPETITIVE RESEARCH                                             #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:research -->
+{% set _s6_score = (res.research_score or 0) | int %}
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">Competitive Landscape</span>
+    {% if sparklines.research %}{{ sparklines.research | safe }}&nbsp;{% endif %}
+    <span class="section-score-badge" style="color:{{ '#22c55e' if _s6_score >= 7 else ('#f59e0b' if _s6_score >= 5 else '#ef4444') }}">{{ _s6_score }}/10</span>
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# — Whitespace Score — #}
+  {% if whitespace and whitespace.score is defined %}
+  {% set ws = whitespace.score %}
+  {% set ws_color = "#22c55e" if ws >= 70 else ("#f59e0b" if ws >= 40 else "#ef4444") %}
+  <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--r);
+    padding:1.1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+    <div style="text-align:center;flex-shrink:0">
+      <div style="font-size:2.2rem;font-weight:900;color:{{ ws_color }};line-height:1">{{ ws }}</div>
+      <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Whitespace<br>Score /100</div>
+    </div>
+    <div>
+      <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+        color:{{ ws_color }};margin-bottom:.3rem">
+        {% if ws >= 70 %}🌊 Blue Ocean{% elif ws >= 40 %}⚔ Contested Market{% else %}🔴 Red Ocean{% endif %}
+        &nbsp;·&nbsp; {{ whitespace.zone | default('') }}
+      </div>
+      <div style="font-size:.87rem;line-height:1.55;color:var(--text)">{{ whitespace.message | default('') }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# — Market positioning note — #}
+  {% if res.brand_positioning_vs_market %}
+  <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;
+    padding:1rem 1.15rem;font-size:.88rem;line-height:1.65;margin-bottom:1.25rem;
+    border-left:3px solid var(--blue)">
+    {{ res.brand_positioning_vs_market }}
+  </div>
+  {% endif %}
+
+  {# — Competitor table — #}
+  {% if res.top_competitors %}
+  <div class="subsec-title">Competitive Set</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.25rem">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Positioning</th>
+          <th>Price Range</th>
+          <th>Where They Win</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in res.top_competitors %}
+        <tr>
+          <td>
+            {% set c_name = c.name | default('—') %}
+            {% set c_url  = c.url  | default('') %}
+            {% if c_url and c_url.startswith('http') and '.' in c_url %}
+              <div class="comp-name">
+                <a href="{{ c_url }}" target="_blank" rel="noopener"
+                   style="color:var(--text);text-decoration:none">{{ c_name }} <span style="font-size:.7rem;color:var(--blue)">↗</span></a>
+              </div>
+              <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">{{ c_url | replace('https://','') | replace('http://','') | truncate(40, true, '…') }}</div>
+            {% else %}
+              <div class="comp-name">{{ c_name }}</div>
+            {% endif %}
+          </td>
+          <td style="font-size:.83rem">{{ c.positioning | default('—') }}</td>
+          <td style="font-size:.83rem;white-space:nowrap">{{ c.price_range | default('—') }}</td>
+          <td style="font-size:.83rem">{{ c.why_they_win | default('—') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {# — Where brand wins / loses — #}
+  {% if res.where_brand_wins or res.where_brand_loses %}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem">
+    {% if res.where_brand_wins %}
+    <div>
+      <div class="subsec-title">Where {{ brand_name }} Wins</div>
+      <ul class="check-list">
+        {% for w in res.where_brand_wins %}
+        <li><span class="ci ci-ok">✓</span><span>{{ w }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if res.where_brand_loses %}
+    <div>
+      <div class="subsec-title">Where {{ brand_name }} Loses</div>
+      <ul class="check-list">
+        {% for l in res.where_brand_loses %}
+        <li><span class="ci ci-bad">✗</span><span>{{ l }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# — Whitespace opportunities — #}
+  {% if res.whitespace_opportunities %}
+  <div class="subsec-title">Whitespace Opportunities</div>
+  <div class="opp-grid" style="margin-bottom:1.25rem">
+    {% for opp in res.whitespace_opportunities %}
+    <div class="opp-card">
+      <div class="opp-num">Opportunity {{ loop.index }}</div>
+      <div class="opp-text">{{ opp }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# — Category trends — #}
+  {% if res.category_trends %}
+  <div class="subsec-title">Category Trends</div>
+  <ul class="check-list" style="margin-bottom:1.25rem">
+    {% for t in res.category_trends %}
+    <li><span class="ci" style="color:var(--blue)">→</span><span>{{ t }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {# — Strategic recommendations — #}
+  {% if res.strategic_recommendations %}
+  <div class="subsec-title">Strategic Recommendations</div>
+  <div class="rec-list">
+    {% for r in res.strategic_recommendations %}
+    {% set fix_text = r.fix if r is mapping else r %}
+    {% set effort = r.effort if r is mapping else '' %}
+    <div class="rec-card">
+      <div class="rec-num">{{ loop.index }}</div>
+      <div class="rec-text">{{ rec_impact(r) }}
+        <div style="margin-top:.4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          {% if effort %}{{ effort_badge(effort) }}{% endif %}
+          <button class="ap-btn" data-finding="{{ fix_text | e }}" onclick="getActionPlan(this)">&#8594; Get Action Plan</button>
+          <div class="ap-result" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# ─── AI-Powered Market Forecast ─── #}
+  {% if market_forecast and not market_forecast.error %}
+  <div class="subsec-title" style="margin-top:2rem">
+    Market Forecast — Next 30 Days
+  </div>
+
+  <div class="forecast-grid">
+
+    {# ── Price direction card ── #}
+    {% set pt = price_trend %}
+    {% set dir = pt.direction | default('stable') %}
+    {% set risk = pt.risk_level | default('low') %}
+    <div class="forecast-card{% if risk == 'high' %} danger{% elif risk == 'medium' %} warn{% endif %}">
+      <div class="fc-label">Competitor Pricing</div>
+      <div class="fc-value">
+        {% if dir == 'increasing' %}<span class="fc-arrow" style="color:var(--red)">↑</span>
+        {% elif dir == 'decreasing' %}<span class="fc-arrow" style="color:var(--green)">↓</span>
+        {% else %}<span class="fc-arrow" style="color:var(--muted)">→</span>{% endif %}
+        {{ dir | capitalize }}
+      </div>
+      {% if pt.pct_change_30d is defined %}
+      <div class="fc-sub">
+        Expected {{ '%+.1f' | format(pt.pct_change_30d) }}% over 30 days
+      </div>
+      {% endif %}
+      <div style="margin-top:.6rem">
+        <span class="risk-pill risk-{{ risk }}">
+          {% if risk == 'high' %}⚠ High risk{% elif risk == 'medium' %}◆ Medium{% else %}✓ Low risk{% endif %}
+          &nbsp;price war
+        </span>
+      </div>
+    </div>
+
+    {# ── Review velocity card ── #}
+    {% set rv = review_velocity %}
+    {% set trend = rv.trend | default('stable') %}
+    <div class="forecast-card{% if trend == 'accelerating' %}{% elif trend == 'declining' %} warn{% endif %}">
+      <div class="fc-label">Review Velocity</div>
+      <div class="fc-value" style="color:{% if trend == 'accelerating' %}var(--green){% elif trend == 'declining' %}var(--amber){% else %}var(--text){% endif %}">
+        {% if trend == 'accelerating' %}↑ Accelerating
+        {% elif trend == 'declining' %}↓ Slowing
+        {% else %}→ Stable{% endif %}
+      </div>
+      <div class="fc-sub">Demand signal: <strong>{{ rv.signal | default('stable') | replace('_',' ') }}</strong></div>
+
+      {# CSS sparkline — histogram bars #}
+      {% if spark_hist or spark_pred %}
+      <div class="sparkline">
+        {% for v in spark_hist %}
+        <div class="spark-bar hist" style="height:{{ [v,2]|max }}%"
+             title="Week {{ loop.index }}: {{ v }}"></div>
+        {% endfor %}
+        {% if spark_hist and spark_pred %}<div class="spark-divider"></div>{% endif %}
+        {% for v in spark_pred %}
+        <div class="spark-bar pred" style="height:{{ [v,2]|max }}%"
+             title="Forecast week {{ loop.index }}: {{ v }}"></div>
+        {% endfor %}
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:.3rem;font-size:.66rem;color:var(--muted)">
+        <span><span style="display:inline-block;width:8px;height:8px;background:var(--subtle);border-radius:1px;margin-right:3px"></span>Historical</span>
+        <span><span style="display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:1px;margin-right:3px;opacity:.8"></span>Forecast</span>
+      </div>
+      {% endif %}
+    </div>
+
+    {# ── Recommendation card ── #}
+    <div class="forecast-card">
+      <div class="fc-label">Recommendation</div>
+      <div style="font-size:.85rem;font-weight:600;line-height:1.5;margin-top:.15rem;color:var(--text)">
+        {{ pt.recommendation | default('Monitor weekly — market pricing stable.') }}
+      </div>
+      {% if rv.note or pt.is_projected %}
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.65rem;
+        padding:.5rem .7rem;background:var(--card2);border-radius:6px;line-height:1.45">
+        ℹ {{ rv.note or pt.note }}
+      </div>
+      {% endif %}
+    </div>
+
+  </div>{# /forecast-grid #}
+
+  {# ── Model provenance tag ── #}
+  <div>
+    <span class="model-tag">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <circle cx="6" cy="6" r="5" stroke="#6b7280" stroke-width="1.2"/>
+        <path d="M6 3v3.5l2 1" stroke="#6b7280" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      AI-Powered Trend Forecast &nbsp;·&nbsp;
+      {{ market_forecast.model_note | default('Chronos (Amazon) → Prophet → regression') }}
+      &nbsp;·&nbsp;
+      {% if review_velocity.is_projected or price_trend.is_projected %}Projected estimates{% else %}Live data{% endif %}
+    </span>
+  </div>
+
+  {% endif %}{# /market_forecast #}
+
+  {# ── App Store + Play Store ────────────────────────────────────────────── #}
+  {% if app_data and app_data.has_app %}
+  <div style="margin-top:1.25rem">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem">App Presence</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      {% if app_data.app_store and app_data.app_store.name %}
+      {% set ios = app_data.app_store %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem">
+        <div style="font-size:.65rem;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.08em">iOS App Store</div>
+        <div style="font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.35rem">{{ ios.name | truncate(30) }}</div>
+        <div style="display:flex;align-items:baseline;gap:.4rem">
+          <span style="font-size:1.3rem;font-weight:800;color:var(--text)">{{ ios.rating or '—' }}</span>
+          <span style="font-size:.72rem;color:var(--muted)">/5 · {{ '{:,}'.format(ios.rating_count or 0) }} ratings</span>
+        </div>
+        {% if ios.updated_at %}<div style="font-size:.65rem;color:var(--muted);margin-top:.25rem">Updated {{ ios.updated_at }}</div>{% endif %}
+      </div>
+      {% endif %}
+      {% if app_data.play_store and app_data.play_store.name %}
+      {% set gpl = app_data.play_store %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem">
+        <div style="font-size:.65rem;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.08em">Google Play Store</div>
+        <div style="font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.35rem">{{ gpl.name | truncate(30) }}</div>
+        <div style="display:flex;align-items:baseline;gap:.4rem">
+          <span style="font-size:1.3rem;font-weight:800;color:var(--text)">{{ gpl.rating or '—' }}</span>
+          <span style="font-size:.72rem;color:var(--muted)">/5 · {{ gpl.installs or '?' }} installs</span>
+        </div>
+        {% if gpl.updated_at %}<div style="font-size:.65rem;color:var(--muted);margin-top:.25rem">Updated {{ gpl.updated_at }}</div>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {# Recent app reviews #}
+    {% set all_app_reviews = (app_data.app_store_reviews or []) + (app_data.play_store_reviews or []) %}
+    {% if all_app_reviews %}
+    <div style="margin-top:.65rem;display:flex;flex-direction:column;gap:.4rem">
+      {% for rv in all_app_reviews[:3] %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:.55rem .85rem;font-size:.77rem;color:var(--text2)">
+        <span style="color:var(--amber)">{{'★' * rv.rating}}{{'☆' * (5 - rv.rating)}}</span>
+        &nbsp;{{ rv.body | truncate(120) }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# ── Trustpilot ─────────────────────────────────────────────────────────── #}
+  {% if trustpilot and trustpilot.found %}
+  <div style="margin-top:1.25rem">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem">Trustpilot</div>
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem">
+      <div style="display:flex;align-items:baseline;gap:.6rem;margin-bottom:.5rem">
+        <span style="font-size:1.5rem;font-weight:900;color:var(--text)">{{ trustpilot.rating or '—' }}</span>
+        <span style="font-size:.77rem;color:var(--muted)">/5 · {{ '{:,}'.format(trustpilot.review_count or 0) }} reviews</span>
+        {% if trustpilot.trust_label %}<span style="font-size:.7rem;font-weight:600;color:var(--amber);padding:.15rem .5rem;border:1px solid var(--amber);border-radius:4px">{{ trustpilot.trust_label }}</span>{% endif %}
+      </div>
+      {% if trustpilot.reviews %}
+      <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem">
+        {% for rv in trustpilot.reviews[:2] %}
+        <div style="font-size:.77rem;color:var(--text2);line-height:1.5">
+          <span style="color:var(--amber)">{{'★' * rv.rating}}{{'☆' * (5 - rv.rating)}}</span>
+          &nbsp;"{{ rv.body | truncate(120) }}"
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Tech Stack ─────────────────────────────────────────────────────────── #}
+  {% if tech_stack and tech_stack.platform %}
+  <div style="margin-top:1.25rem">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem">Tech Stack</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem">
+      {% for label, key in [('Platform','platform'),('Payment','payment'),('Analytics','analytics'),('Chat','chat_support'),('Reviews Tool','reviews_tools'),('Email Marketing','email_marketing'),('A/B Testing','ab_testing')] %}
+      {% set val = tech_stack[key] if key in tech_stack else '' %}
+      {% if val %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:.5rem .75rem">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">{{ label }}</div>
+        <div style="font-size:.78rem;font-weight:600;color:var(--text)">
+          {% if val is string %}{{ val }}{% else %}{{ val | join(', ') }}{% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Domain Intelligence ─────────────────────────────────────────────────── #}
+  {% if domain_intel and domain_intel.age_years %}
+  <div style="margin-top:1.25rem">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem">Domain Intelligence</div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;min-width:120px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Domain Age</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--text)">{{ domain_intel.age_years }}yr</div>
+        <div style="font-size:.65rem;color:var(--muted)">est. {{ domain_intel.created_year or '?' }}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;min-width:120px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Maturity</div>
+        <div style="font-size:.95rem;font-weight:700;color:var(--text);text-transform:capitalize">{{ domain_intel.maturity_signal or '—' }}</div>
+      </div>
+      {% if domain_intel.subdomains and domain_intel.subdomains.total %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;min-width:120px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Subdomains</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--text)">{{ domain_intel.subdomains.total }}</div>
+        {% if domain_intel.subdomains.app %}<div style="font-size:.65rem;color:var(--muted)">app: {{ domain_intel.subdomains.app | join(', ') }}</div>{% endif %}
+        {% if domain_intel.subdomains.staging %}<div style="font-size:.65rem;color:var(--amber)">dev: {{ domain_intel.subdomains.staging | join(', ') }}</div>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Reddit / Community Sentiment ─────────────────────────────────────────── #}
+  {% if reddit_data and reddit_data.total_found %}
+  <div style="margin-top:1.25rem">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem">Reddit / Community Sentiment</div>
+    {# Sentiment badge row #}
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.85rem">
+      {% set sent = reddit_data.sentiment or {} %}
+      {% set overall = sent.overall or 'neutral' %}
+      {% set sent_color = '#22c55e' if overall == 'positive' else ('#ef4444' if overall == 'negative' else '#6b7280') %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;min-width:110px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Overall Sentiment</div>
+        <div style="font-size:.95rem;font-weight:800;color:{{ sent_color }};text-transform:capitalize">{{ overall }}</div>
+        <div style="font-size:.63rem;color:var(--muted)">source: {{ reddit_data.source or '?' }}</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;min-width:110px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Posts Found</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--text)">{{ reddit_data.total_found }}</div>
+        <div style="font-size:.63rem;color:var(--muted)">
+          <span style="color:#22c55e">{{ sent.positive or 0 }}+</span>
+          <span style="color:#ef4444;margin-left:.35rem">{{ sent.negative or 0 }}-</span>
+          <span style="color:#6b7280;margin-left:.35rem">{{ sent.neutral or 0 }}~</span>
+        </div>
+      </div>
+      {% if reddit_data.subreddits %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;flex:1;min-width:160px">
+        <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem">Top Subreddits</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.3rem">
+          {% for sub in reddit_data.subreddits[:5] %}
+          <span style="font-size:.68rem;background:#1e1e2e;border:1px solid #2d2d3e;border-radius:4px;padding:.1rem .45rem;color:#a78bfa">r/{{ sub }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {# Top posts #}
+    {% if reddit_data.posts %}
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      {% for post in reddit_data.posts[:5] %}
+      {% set ph = post.sentiment_hint or 'neutral' %}
+      {% set pc = '#22c55e' if ph == 'positive' else ('#ef4444' if ph == 'negative' else '#4b5563') %}
+      <div style="background:var(--card2);border:1px solid var(--border);border-left:3px solid {{ pc }};border-radius:8px;padding:.65rem .9rem">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.3rem">
+          <div style="font-size:.82rem;font-weight:600;color:var(--text);line-height:1.35;flex:1">{{ post.title }}</div>
+          <div style="display:flex;gap:.4rem;flex-shrink:0;align-items:center">
+            <span style="font-size:.65rem;background:#1e1e2e;border:1px solid #2d2d3e;border-radius:4px;padding:.1rem .4rem;color:#a78bfa">r/{{ post.subreddit }}</span>
+            {% if post.score %}<span style="font-size:.63rem;color:var(--muted)">▲ {{ post.score }}</span>{% endif %}
+          </div>
+        </div>
+        {% if post.body and post.body | length > 10 %}
+        <div style="font-size:.75rem;color:var(--muted);line-height:1.45">{{ post.body[:200] }}{% if post.body|length > 200 %}…{% endif %}</div>
+        {% endif %}
+        {% if post.top_comments %}
+        <div style="margin-top:.4rem;padding:.4rem .6rem;background:rgba(0,0,0,.25);border-radius:5px">
+          {% for c in post.top_comments[:2] %}
+          <div style="font-size:.72rem;color:#8892a4;line-height:1.4;{% if not loop.first %}margin-top:.3rem;padding-top:.3rem;border-top:1px solid #2d2d3e{% endif %}">
+            <span style="color:#6b7280;font-size:.63rem">▲{{ c.score }} </span>{{ c.body[:120] }}{% if c.body|length > 120 %}…{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if post.url %}
+        <div style="margin-top:.3rem"><a href="{{ post.url }}" target="_blank" rel="noopener" style="font-size:.65rem;color:var(--blue);text-decoration:none">↗ view on Reddit</a>{% if post.created %} <span style="color:var(--muted);font-size:.63rem">· {{ post.created }}</span>{% endif %}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# — Data Sources — #}
+  {% if res_google_trends_url or res_tracxn_url %}
+  <div style="margin-top:1rem;padding:.65rem 1rem;background:var(--card2);
+    border:1px solid var(--border);border-radius:8px;font-size:.77rem;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center">
+    <span style="font-weight:600;color:var(--text)">Sources:</span>
+    {% if res_google_trends_url %}
+    <a href="{{ res_google_trends_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Google Trends (India)</a>
+    {% endif %}
+    {% if res_tracxn_url %}
+    <a href="{{ res_tracxn_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Tracxn Profile</a>
+    {% endif %}
+    {% if trustpilot and trustpilot.url %}
+    <a href="{{ trustpilot.url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Trustpilot</a>
+    {% endif %}
+    {% if app_data and app_data.app_store and app_data.app_store.store_url %}
+    <a href="{{ app_data.app_store.store_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ App Store</a>
+    {% endif %}
+    {% if app_data and app_data.play_store and app_data.play_store.store_url %}
+    <a href="{{ app_data.play_store.store_url }}" target="_blank" rel="noopener"
+      style="color:var(--blue);text-decoration:none">↗ Play Store</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  </div>
+</details>
+<!-- /SECTION:research -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION 7: SOCIAL & BRAND PRESENCE                                          #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:social_profile -->
+<details class="section-accordion" open>
+  <summary class="section-header">
+    <span class="section-num">07</span>
+    <span class="section-title">Social &amp; Brand Presence</span>
+    {% if sp_score %}
+    <span class="section-score-badge" style="color:{{ sp_score | score_hex }}">{{ sp_score }}/10</span>
+    {% else %}
+    <span class="section-score-badge" style="color:var(--muted)">—</span>
+    {% endif %}
+    <span class="accordion-arrow">▾</span>
+  </summary>
+  <div class="section-body">
+
+  {# ── Score reasoning banner ── #}
+  {% if sp_reasoning %}
+  <div style="background:#111827;border-left:3px solid #3b82f6;border-radius:8px;
+    padding:.85rem 1.1rem;margin-bottom:1.25rem;font-size:.85rem;color:#cbd5e1;line-height:1.55">
+    {{ sp_reasoning }}
+  </div>
+  {% endif %}
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem">
+
+  {# ── Instagram card ── #}
+  <div class="card">
+    <div class="subsec-title" style="margin-bottom:.75rem">
+      Instagram
+      {% if sp_instagram.verified %}<span style="font-size:.65rem;color:#f59e0b;margin-left:.4rem">✓ Verified</span>{% endif %}
+      {% if sp_instagram.is_business %}<span style="font-size:.65rem;color:#60a5fa;margin-left:.4rem">Business</span>{% endif %}
+    </div>
+    {% if sp_instagram.username %}
+    <table class="info-table">
+      <tr><td>Handle</td><td>
+        {% if sp_instagram_url %}
+        <a href="{{ sp_instagram_url }}" target="_blank" rel="noopener"
+          style="color:var(--blue);text-decoration:none">@{{ sp_instagram.username }} ↗</a>
+        {% else %}@{{ sp_instagram.username }}{% endif %}
+      </td></tr>
+      {% if sp_instagram.followers is defined and sp_instagram.followers %}
+      <tr><td>Followers</td><td><strong>{{ "{:,}".format(sp_instagram.followers | default(0) | int) }}</strong></td></tr>
+      {% endif %}
+      {% if sp_instagram.following is defined and sp_instagram.following %}
+      <tr><td>Following</td><td>{{ "{:,}".format(sp_instagram.following | default(0) | int) }}</td></tr>
+      {% endif %}
+      {% if sp_instagram.posts_count %}
+      <tr><td>Total Posts</td><td>{{ "{:,}".format(sp_instagram.posts_count | default(0) | int) }}</td></tr>
+      {% endif %}
+      {% if sp_instagram.posting_frequency %}
+      <tr><td>Post Rate</td><td>{{ sp_instagram.posting_frequency }}</td></tr>
+      {% endif %}
+      {% if sp_instagram.engagement_estimate and sp_instagram.engagement_estimate != 'unknown' %}
+      <tr><td>Engagement</td><td>{{ sp_instagram.engagement_estimate }}</td></tr>
+      {% endif %}
+    </table>
+
+    {# Content mix bar chart #}
+    {% set cm = sp_instagram.content_mix or {} %}
+    {% if cm %}
+    <div style="margin-top:.9rem">
+      <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem">Content Mix</div>
+      {% set photo_pct   = cm.photo_pct   | default(0) | int %}
+      {% set video_pct   = cm.video_pct   | default(0) | int %}
+      {% set carousel_pct = cm.carousel_pct | default(0) | int %}
+      <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px">
+        {% if photo_pct > 0 %}
+        <div style="width:{{ photo_pct }}%;background:#3b82f6" title="Photo {{ photo_pct }}%"></div>
+        {% endif %}
+        {% if video_pct > 0 %}
+        <div style="width:{{ video_pct }}%;background:#a78bfa" title="Video {{ video_pct }}%"></div>
+        {% endif %}
+        {% if carousel_pct > 0 %}
+        <div style="width:{{ carousel_pct }}%;background:#22c55e" title="Carousel {{ carousel_pct }}%"></div>
+        {% endif %}
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:.35rem;flex-wrap:wrap">
+        {% if photo_pct > 0 %}
+        <span style="font-size:.67rem;color:#3b82f6">▪ Photo {{ photo_pct }}%</span>
+        {% endif %}
+        {% if video_pct > 0 %}
+        <span style="font-size:.67rem;color:#a78bfa">▪ Video {{ video_pct }}%</span>
+        {% endif %}
+        {% if carousel_pct > 0 %}
+        <span style="font-size:.67rem;color:#22c55e">▪ Carousel {{ carousel_pct }}%</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Top hashtags #}
+    {% if sp_instagram.top_hashtags %}
+    <div style="margin-top:.9rem">
+      <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Top Hashtags</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.3rem">
+        {% for tag in sp_instagram.top_hashtags[:8] %}
+        <span style="font-size:.7rem;padding:.15rem .45rem;background:#1e2d45;
+          border-radius:4px;color:#60a5fa">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Bio #}
+    {% if sp_instagram.bio %}
+    <div style="margin-top:.9rem;font-size:.78rem;color:#9ca3af;
+      font-style:italic;line-height:1.5;border-top:1px solid var(--border);padding-top:.65rem">
+      "{{ sp_instagram.bio[:160] }}"
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div style="color:var(--muted);font-size:.82rem">Instagram profile not found.</div>
+    {% endif %}
+  </div>{# /Instagram card #}
+
+  {# ── LinkedIn card ── #}
+  <div class="card">
+    <div class="subsec-title" style="margin-bottom:.75rem">
+      {% if sp_linkedin_url %}
+      <a href="{{ sp_linkedin_url }}" target="_blank" rel="noopener"
+        style="color:inherit;text-decoration:none">LinkedIn ↗</a>
+      {% else %}LinkedIn{% endif %}
+    </div>
+    {% if sp_linkedin.company_name or sp_linkedin.description %}
+    <table class="info-table">
+      {% if sp_linkedin.company_name %}
+      <tr><td>Company</td><td>{{ sp_linkedin.company_name }}</td></tr>
+      {% endif %}
+      {% if sp_linkedin.employees %}
+      <tr><td>Employees</td><td>{{ sp_linkedin.employees }}</td></tr>
+      {% endif %}
+      {% if sp_linkedin.industry %}
+      <tr><td>Industry</td><td>{{ sp_linkedin.industry }}</td></tr>
+      {% endif %}
+    </table>
+    {% if sp_linkedin.description %}
+    <div style="margin-top:.75rem;font-size:.79rem;color:#9ca3af;line-height:1.55;
+      border-top:1px solid var(--border);padding-top:.65rem">
+      {{ sp_linkedin.description[:280] }}
+    </div>
+    {% endif %}
+    {% else %}
+    <div style="color:var(--muted);font-size:.82rem">LinkedIn page not found.</div>
+    {% endif %}
+  </div>{# /LinkedIn card #}
+
+  </div>{# /2-col grid #}
+
+  {# ── Ad Creative Intelligence ── #}
+  {% if sp_ads %}
+  <div class="card" style="margin-bottom:1.25rem">
+    <div class="subsec-title" style="margin-bottom:.75rem">Ad Creative Intelligence</div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:.85rem">
+      {% if sp_ads.active_ads is not none %}
+      <div>
+        <div style="font-size:.66rem;color:var(--muted);text-transform:uppercase;
+          letter-spacing:.07em;margin-bottom:.2rem">Active Ads</div>
+        <div style="font-size:1.35rem;font-weight:800;color:#e8e8e8">
+          {{ sp_ads.active_ads if sp_ads.active_ads != 'unknown' else '—' }}
+        </div>
+      </div>
+      {% endif %}
+      {% if sp_ads.dominant_hook_type %}
+      <div>
+        <div style="font-size:.66rem;color:var(--muted);text-transform:uppercase;
+          letter-spacing:.07em;margin-bottom:.2rem">Dominant Hook</div>
+        <div style="font-size:.88rem;font-weight:700;color:#f59e0b;text-transform:capitalize">
+          {{ sp_ads.dominant_hook_type }}
+        </div>
+      </div>
+      {% endif %}
+      {% if sp_ads.oldest_ad_date or sp_ads.newest_ad_date %}
+      <div>
+        <div style="font-size:.66rem;color:var(--muted);text-transform:uppercase;
+          letter-spacing:.07em;margin-bottom:.2rem">Ad Dates</div>
+        <div style="font-size:.78rem;color:#9ca3af">
+          {% if sp_ads.oldest_ad_date %}{{ sp_ads.oldest_ad_date }}{% endif %}
+          {% if sp_ads.oldest_ad_date and sp_ads.newest_ad_date %} — {% endif %}
+          {% if sp_ads.newest_ad_date %}{{ sp_ads.newest_ad_date }}{% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {# Ad format breakdown #}
+    {% set af = sp_ads.ad_formats or {} %}
+    {% if af.video is defined or af.image is defined or af.carousel is defined %}
+    <div style="margin-bottom:.85rem">
+      <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Format Breakdown</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        {% if af.video %}
+        <span style="font-size:.72rem;padding:.2rem .55rem;background:#1e2a45;
+          border-radius:5px;color:#3b82f6">Video {{ af.video }}</span>
+        {% endif %}
+        {% if af.image %}
+        <span style="font-size:.72rem;padding:.2rem .55rem;background:#1a2e1f;
+          border-radius:5px;color:#22c55e">Image {{ af.image }}</span>
+        {% endif %}
+        {% if af.carousel %}
+        <span style="font-size:.72rem;padding:.2rem .55rem;background:#2a1e30;
+          border-radius:5px;color:#a78bfa">Carousel {{ af.carousel }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Creative analysis rows #}
+    {% if sp_ads.creative_analysis %}
+    <div>
+      <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;
+        letter-spacing:.08em;color:var(--muted);margin-bottom:.45rem">Creative Samples</div>
+      {% for ad in sp_ads.creative_analysis %}
+      <div style="padding:.6rem .75rem;background:#0f172a;border-radius:7px;
+        margin-bottom:.45rem;display:flex;align-items:flex-start;gap:.75rem;flex-wrap:wrap">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.81rem;color:#e8e8e8;font-weight:600;margin-bottom:.25rem">
+            {{ ad.ad_headline | default('—') }}
+          </div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+            {% if ad.hook_type %}
+            <span style="font-size:.67rem;padding:.12rem .4rem;background:#1e2d45;
+              border-radius:4px;color:#60a5fa;text-transform:capitalize">{{ ad.hook_type }}</span>
+            {% endif %}
+            {% if ad.dominant_emotion %}
+            <span style="font-size:.67rem;padding:.12rem .4rem;background:#1a1a2e;
+              border-radius:4px;color:#a78bfa;text-transform:capitalize">{{ ad.dominant_emotion }}</span>
+            {% endif %}
+            {% if ad.has_human %}
+            <span style="font-size:.67rem;padding:.12rem .4rem;background:#1a2e1f;
+              border-radius:4px;color:#22c55e">Has Human</span>
+            {% endif %}
+          </div>
+        </div>
+        {% if ad.visual_hook_strength %}
+        <div style="flex-shrink:0;text-align:center;min-width:48px">
+          <div style="font-size:1.05rem;font-weight:800;
+            color:{{ ad.visual_hook_strength | score_hex }}">{{ ad.visual_hook_strength }}</div>
+          <div style="font-size:.6rem;color:var(--muted)">hook</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}{# /ad creative intelligence #}
+
+  {# ── Top 3 Improvements ── #}
+  {% if sp_improvements %}
+  <div class="subsec">
+    <div class="subsec-title">Top 3 Social Improvements</div>
+    <ul class="check-list">
+      {% for item in sp_improvements %}
+      <li><span class="ci ci-warn">→</span><span>{{ item }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {# ── Recent captions sample ── #}
+  {% if sp_instagram.recent_captions_sample %}
+  <div class="subsec" style="margin-top:1rem">
+    <div class="subsec-title">Recent Post Captions (sample)</div>
+    {% for caption in sp_instagram.recent_captions_sample %}
+    <div style="font-size:.78rem;color:#9ca3af;padding:.45rem .65rem;
+      background:#0f172a;border-radius:6px;margin-bottom:.4rem;line-height:1.5;
+      border-left:2px solid #1e3a5f">{{ caption }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  </div>
+</details>
+<!-- /SECTION:social_profile -->
+
+<!-- SECTION:social_media_audit -->
+{% if sma and sma.get('platforms') %}
+<details class="section-accordion" open>
+<summary class="section-header">
+  <span class="section-num">08</span>
+  <span class="section-title">Social Media Deep Audit</span>
+  {% if sma_scores.get('overall') %}
+  <span class="section-score-badge" style="color:{{ sma_scores.overall | score_hex }}">{{ sma_scores.overall }}/10</span>
+  {% else %}
+  <span class="section-score-badge" style="color:var(--muted)">—</span>
+  {% endif %}
+  <span class="accordion-arrow">▾</span>
+</summary>
+<div class="section-body">
+
+  {# ── Assessment banner ────────────────────────────────────────────────── #}
+  {% if sma_assessment %}
+  <div style="margin-bottom:1.25rem;padding:.9rem 1.1rem;background:#0f172a;border-radius:10px;
+    border-left:3px solid #3b82f6;font-size:.88rem;color:#cbd5e1;line-height:1.6">
+    {{ sma_assessment }}
+  </div>
+  {% endif %}
+
+  {# ── Score ring ───────────────────────────────────────────────────────── #}
+  {% if sma_scores %}
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem">
+    {% set score_dims = [
+      ('platform_presence', 'Platform Presence'),
+      ('content_quality',   'Content Quality'),
+      ('engagement',        'Engagement'),
+      ('content_strategy',  'Content Strategy'),
+      ('brand_consistency', 'Brand Consistency'),
+    ] %}
+    {% for key, label in score_dims %}
+    {% set val = sma_scores.get(key, 0) %}
+    <div style="flex:1;min-width:120px;background:#111;border:1px solid #242424;
+      border-radius:8px;padding:.75rem .9rem;text-align:center">
+      <div style="font-size:1.45rem;font-weight:900;color:{{ val | score_hex }}">{{ val }}</div>
+      <div style="font-size:.62rem;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem">{{ label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# ── Instagram card ───────────────────────────────────────────────────── #}
+  {% if sma_ig.get('handle') or sma_ig.get('followers') %}
+  <div style="margin-bottom:1.25rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#e1306c;margin-bottom:.65rem">Instagram</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+      <table class="kv-tbl" style="font-size:.82rem">
+        {% if sma_ig.get('handle') %}
+        <tr><td>Handle</td><td>
+          {% if sma_ig.get('url') %}
+          <a href="{{ sma_ig.url }}" target="_blank" rel="noopener" style="color:#e1306c">@{{ sma_ig.handle }}</a>
+          {% else %}@{{ sma_ig.handle }}{% endif %}
+        </td></tr>
+        {% endif %}
+        {% if sma_ig.get('followers') %}
+        <tr><td>Followers</td><td><strong>{{ "{:,}".format(sma_ig.followers | int) }}</strong></td></tr>
+        {% endif %}
+        {% if sma_ig.get('posts_count') %}
+        <tr><td>Total Posts</td><td>{{ "{:,}".format(sma_ig.posts_count | int) }}</td></tr>
+        {% endif %}
+        {% if sma_ig.get('avg_likes') %}
+        <tr><td>Avg Likes</td><td>{{ "{:,}".format(sma_ig.avg_likes | int) }}</td></tr>
+        {% endif %}
+        {% if sma_ig.get('engagement_rate') %}
+        <tr><td>Engagement Rate</td>
+          <td style="color:{{ sma_ig.engagement_rate | score_hex(maxval=5) }};font-weight:700">
+            {{ "%.2f"|format(sma_ig.engagement_rate) }}%
+          </td>
+        </tr>
+        {% endif %}
+        {% if sma_ig.get('is_verified') %}
+        <tr><td>Verified</td><td style="color:#f59e0b">✓ Verified</td></tr>
+        {% endif %}
+      </table>
+      <div>
+        {% if sma_ig.get('bio') %}
+        <div style="font-size:.78rem;color:#9ca3af;line-height:1.5;margin-bottom:.5rem">{{ sma_ig.bio[:180] }}</div>
+        {% endif %}
+        {% if sma_ig.get('top_hashtags') %}
+        <div style="display:flex;flex-wrap:wrap;gap:.25rem">
+          {% for tag in sma_ig.top_hashtags[:8] %}
+          <span style="font-size:.68rem;padding:.15rem .45rem;border-radius:4px;
+            background:rgba(225,48,108,.1);color:#e1306c;border:1px solid rgba(225,48,108,.2)">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Image gallery ────────────────────────────────────────────────────── #}
+  {% if sma_gallery %}
+  <div style="margin-bottom:1.25rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#6b7280;margin-bottom:.65rem">Recent Posts Analysed</div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      {% for img in sma_gallery[:8] %}
+      <a href="{{ img.post_url or '#' }}" target="_blank" rel="noopener"
+        title="{{ img.caption[:80] if img.caption else '' }}"
+        style="display:block;width:80px;height:80px;border-radius:6px;overflow:hidden;
+        border:1px solid #242424;flex-shrink:0">
+        <img src="{{ img.thumbnail }}" alt="post"
+          style="width:100%;height:100%;object-fit:cover"
+          onerror="this.parentElement.style.display='none'"/>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── YouTube card ─────────────────────────────────────────────────────── #}
+  {% if sma_yt.get('channel_name') or sma_yt.get('subscribers') %}
+  <div style="margin-bottom:1.25rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#ff0000;margin-bottom:.65rem">YouTube</div>
+    <table class="kv-tbl" style="font-size:.82rem">
+      {% if sma_yt.get('channel_name') %}
+      <tr><td>Channel</td><td>
+        {% if sma_yt.get('url') %}
+        <a href="{{ sma_yt.url }}" target="_blank" rel="noopener" style="color:#ff0000">{{ sma_yt.channel_name }}</a>
+        {% else %}{{ sma_yt.channel_name }}{% endif %}
+      </td></tr>
+      {% endif %}
+      {% if sma_yt.get('subscribers') %}
+      <tr><td>Subscribers</td><td><strong>{{ "{:,}".format(sma_yt.subscribers | int) }}</strong></td></tr>
+      {% endif %}
+      {% if sma_yt.get('total_videos') %}
+      <tr><td>Total Videos</td><td>{{ "{:,}".format(sma_yt.total_videos | int) }}</td></tr>
+      {% endif %}
+      {% if sma_yt.get('avg_views') %}
+      <tr><td>Avg Views</td><td>{{ "{:,}".format(sma_yt.avg_views | int) }}</td></tr>
+      {% endif %}
+    </table>
+    {% if sma_yt.get('recent_videos') %}
+    <div style="margin-top:.65rem">
+      {% for v in sma_yt.recent_videos[:4] %}
+      <div style="padding:.4rem 0;border-bottom:1px solid #1a1a1a;font-size:.8rem">
+        {% if v.get('url') %}
+        <a href="{{ v.url }}" target="_blank" rel="noopener" style="color:#e8e8e8;text-decoration:none">
+          {{ v.get('title', '')[:70] }}
+        </a>
+        {% else %}{{ v.get('title', '')[:70] }}{% endif %}
+        {% if v.get('views') %}
+        <span style="color:#6b7280;margin-left:.4rem">· {{ "{:,}".format(v.views | int) }} views</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# ── Visual analysis ──────────────────────────────────────────────────── #}
+  {% if sma_visual %}
+  <div style="margin-bottom:1.25rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#6b7280;margin-bottom:.65rem">Visual Content Analysis</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem">
+      {% if sma_visual.get('style_consistency') is not none %}
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.2rem">
+          <span>Style Consistency</span>
+          <strong style="color:{{ sma_visual.style_consistency | score_hex }}">{{ sma_visual.style_consistency }}/10</strong>
+        </div>
+        <div style="height:4px;background:#1a1a1a;border-radius:2px">
+          <div style="height:100%;width:{{ (sma_visual.style_consistency / 10 * 100) | int }}%;
+            background:{{ sma_visual.style_consistency | score_hex }};border-radius:2px"></div>
+        </div>
+      </div>
+      {% endif %}
+      {% if sma_visual.get('aesthetic_quality') is not none %}
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.2rem">
+          <span>Aesthetic Quality</span>
+          <strong style="color:{{ sma_visual.aesthetic_quality | score_hex }}">{{ sma_visual.aesthetic_quality }}/10</strong>
+        </div>
+        <div style="height:4px;background:#1a1a1a;border-radius:2px">
+          <div style="height:100%;width:{{ (sma_visual.aesthetic_quality / 10 * 100) | int }}%;
+            background:{{ sma_visual.aesthetic_quality | score_hex }};border-radius:2px"></div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {% if sma_visual.get('dominant_mood') %}
+    <div style="margin-bottom:.4rem">
+      <span style="font-size:.72rem;color:#6b7280">Dominant mood: </span>
+      <span style="font-size:.78rem;font-weight:700;color:#e8e8e8">{{ sma_visual.dominant_mood }}</span>
+      {% if sma_visual.get('production_quality') %}
+      &nbsp;·&nbsp;
+      <span style="font-size:.72rem;color:#6b7280">Production: </span>
+      <span style="font-size:.78rem;color:#e8e8e8">{{ sma_visual.production_quality }}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if sma_visual.get('content_type_mix') %}
+    <div style="margin-top:.6rem">
+      <div style="font-size:.7rem;color:#6b7280;margin-bottom:.35rem">Content type mix</div>
+      <div style="display:flex;gap:.25rem;height:8px;border-radius:4px;overflow:hidden">
+        {% set mix = sma_visual.content_type_mix %}
+        {% set mix_colors = {'product':'#3b82f6','lifestyle':'#22c55e','promotional':'#f59e0b','educational':'#a855f7','ugc':'#ec4899'} %}
+        {% for ctype, color in mix_colors.items() %}
+        {% set pct = (mix.get(ctype, 0) * 100) | int %}
+        {% if pct > 0 %}
+        <div style="width:{{ pct }}%;background:{{ color }}" title="{{ ctype }}: {{ pct }}%"></div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem">
+        {% for ctype, color in mix_colors.items() %}
+        {% set pct = (mix.get(ctype, 0) * 100) | int %}
+        {% if pct > 0 %}
+        <span style="font-size:.63rem;color:{{ color }}">{{ ctype }} {{ pct }}%</span>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if sma_visual.get('visual_storytelling') %}
+    <div style="margin-top:.6rem;font-size:.78rem;color:#9ca3af;line-height:1.5">{{ sma_visual.visual_storytelling }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# ── Brand voice ──────────────────────────────────────────────────────── #}
+  {% if sma_text.get('brand_voice') and sma_text.brand_voice not in ('Insufficient data', 'Analysis unavailable') %}
+  <div style="margin-bottom:1.25rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#6b7280;margin-bottom:.65rem">Brand Voice & Strategy</div>
+    <table class="kv-tbl" style="font-size:.82rem">
+      <tr><td>Brand Voice</td><td>{{ sma_text.brand_voice }}</td></tr>
+      {% if sma_text.get('tone') and sma_text.tone != 'unknown' %}
+      <tr><td>Tone</td><td>{{ sma_text.tone }}</td></tr>
+      {% endif %}
+      {% if sma_text.get('cta_usage') and sma_text.cta_usage != 'unknown' %}
+      <tr><td>CTA Usage</td><td style="color:{% if sma_text.cta_usage == 'strong' %}#22c55e{% elif sma_text.cta_usage == 'moderate' %}#f59e0b{% else %}#ef4444{% endif %}">
+        {{ sma_text.cta_usage | title }}</td></tr>
+      {% endif %}
+      {% if sma_text.get('hashtag_strategy') and sma_text.hashtag_strategy != 'unknown' %}
+      <tr><td>Hashtag Strategy</td><td>{{ sma_text.hashtag_strategy }}</td></tr>
+      {% endif %}
+    </table>
+    {% if sma_text.get('content_pillars') %}
+    <div style="margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.3rem">
+      {% for p in sma_text.content_pillars %}
+      <span style="font-size:.72rem;padding:.18rem .52rem;border-radius:4px;
+        background:#1a1a1a;border:1px solid #2a2a2a;color:#a78bfa">{{ p }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# ── Strengths / Gaps / Recommendations ───────────────────────────────── #}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem">
+    {% if sma_strengths %}
+    <div>
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+        color:#22c55e;margin-bottom:.5rem">Strengths</div>
+      {% for s in sma_strengths %}
+      <div style="display:flex;gap:.4rem;margin-bottom:.35rem;font-size:.81rem">
+        <span style="color:#22c55e;flex-shrink:0">✓</span>
+        <span style="color:#a3a3a3">{{ s }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if sma_gaps %}
+    <div>
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+        color:#ef4444;margin-bottom:.5rem">Gaps</div>
+      {% for g in sma_gaps %}
+      <div style="display:flex;gap:.4rem;margin-bottom:.35rem;font-size:.81rem">
+        <span style="color:#ef4444;flex-shrink:0">△</span>
+        <span style="color:#a3a3a3">{{ g }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if sma_recs %}
+  <div style="margin-bottom:1rem">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+      color:#f59e0b;margin-bottom:.5rem">Recommendations</div>
+    {% for r in sma_recs %}
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;padding:.45rem .65rem;
+      background:#0f1f0f;border-radius:6px;border-left:2px solid #22c55e">
+      <span style="color:#f59e0b;font-weight:700;flex-shrink:0">{{ loop.index }}.</span>
+      <span style="font-size:.82rem;color:#cbd5e1">{{ r }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if sma_edge %}
+  <div style="margin-bottom:.75rem;padding:.7rem 1rem;background:#1a1000;border-radius:8px;
+    border:1px solid #3a2900;font-size:.82rem;color:#fde68a">
+    <span style="font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+      color:#f59e0b;display:block;margin-bottom:.25rem">Competitive Edge</span>
+    {{ sma_edge }}
+  </div>
+  {% endif %}
+
+  {% if sma_urgency %}
+  <div>
+    <span style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#ef4444">
+      Urgent Actions</span>
+    {% for u in sma_urgency %}
+    <div style="margin-top:.3rem;font-size:.81rem;color:#fca5a5">⚡ {{ u }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+</details>
+{% else %}
+<details class="section-accordion" open>
+<summary class="section-header">
+  <span class="section-num">08</span>
+  <span class="section-title">Social Media Deep Audit</span>
+  <span class="section-score-badge" style="color:var(--muted)">—</span>
+  <span class="accordion-arrow">▾</span>
+</summary>
+<div class="section-body">
+  <div style="padding:1.5rem;background:#0c1117;border:1px solid #1e2a1e;border-radius:10px;text-align:center">
+    <div style="font-size:2rem;margin-bottom:.5rem">📱</div>
+    <div style="font-size:.95rem;font-weight:600;color:#6b7280;margin-bottom:.4rem">Social Audit Not Run</div>
+    {% if sma and sma.get('skip_reason') %}
+    <div style="font-size:.82rem;color:#4b5563;max-width:420px;margin:0 auto;line-height:1.55">
+      {{ sma.skip_reason }}. Run the audit again once social profiles are confirmed — this section includes content strategy, engagement benchmarks, and Reels neural scoring.
+    </div>
+    {% else %}
+    <div style="font-size:.82rem;color:#4b5563;max-width:420px;margin:0 auto;line-height:1.55">
+      No verified Instagram presence was detected during scraping. This section runs only when follower data or profile bio is available. If the brand has an active Instagram, re-run the audit — the social scraper may have been temporarily blocked.
+    </div>
+    {% endif %}
+  </div>
+</div>
+</details>
+{% endif %}
+<!-- /SECTION:social_media_audit -->
+
+<!-- SECTION:reels_neural -->
+{% if sma_tribe_available and sma_brand_brain_map %}
+<details open id="section-reels_neural" class="audit-section">
+<summary class="section-header">
+  <span class="section-title">Reels Neural Engagement · Meta TRIBE v2</span>
+  <span style="font-size:.68rem;color:#a855f7;font-weight:500;margin-left:.5rem">fMRI predictions</span>
+</summary>
+<div class="section-body">
+
+  {# ── Brand Aggregate Brain Map ─────────────────────────────────────────────── #}
+  <div style="background:#0a0f1e;border:1px solid #1e3a5f;border-radius:12px;padding:1rem 1.1rem 1rem;margin-bottom:1.25rem">
+    <div style="display:flex;align-items:baseline;gap:.6rem;margin-bottom:.65rem">
+      <span style="font-size:.78rem;font-weight:800;color:#e2e8f0;text-transform:uppercase;letter-spacing:.07em">
+        Brand Neural Profile
+      </span>
+      <span style="font-size:.62rem;color:#a855f7;font-weight:500">
+        · {{ sma_brand_brain_map.get('reels_analyzed', 0) }} Reel{{ 's' if sma_brand_brain_map.get('reels_analyzed', 0) != 1 else '' }} analysed · Meta TRIBE v2 fMRI
+      </span>
+    </div>
+    {% if sma_brand_brain_map.get('anatomical_svg') %}
+    <div style="display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap;margin:.25rem 0 .75rem">
+      <div style="flex:1;min-width:220px">{{ sma_brand_brain_map.get('anatomical_svg', '') | safe }}</div>
+      <div style="flex:1;min-width:220px">{{ sma_brand_brain_map.get('brain_map_svg', '') | safe }}</div>
+    </div>
+    {% else %}
+    <div style="margin:.25rem 0 .75rem">{{ sma_brand_brain_map.get('brain_map_svg', '') | safe }}</div>
+    {% endif %}
+    <div style="font-size:.61rem;color:#374151">
+      Source: <span style="color:#22c55e">Meta TRIBE v2 · real fMRI encoding predictions</span>
+      &nbsp;·&nbsp; CC-BY-NC-4.0 (non-commercial research use only)
+    </div>
+  </div>
+
+  {# ── Per-Reel cards ──────────────────────────────────────────────────────── #}
+  {% for reel in sma_reels_tribe %}
+  {% if not reel.get('error') and reel.get('brain_map_svg') %}
+  {% set ne = reel.get('neural_engagement') or {} %}
+  {% set ne_score = ne.get('neural_engagement_score') %}
+  {% set ne_tier = ne.get('tier', '') %}
+  {% set tier_color = '#22c55e' if ne_tier == 'High' else ('#f59e0b' if ne_tier == 'Medium' else '#ef4444') %}
+  <div style="background:#0d1117;border:1px solid #1e293b;border-radius:10px;padding:.9rem 1rem;margin-bottom:1rem">
+
+    {# Reel header row #}
+    <div style="display:flex;gap:.85rem;align-items:flex-start;margin-bottom:.75rem">
+      {% if reel.get('thumbnail') %}
+      <a href="{{ reel.reel_url or '#' }}" target="_blank" rel="noopener" style="flex-shrink:0">
+        <img src="{{ reel.thumbnail }}" alt="Reel thumbnail"
+          style="width:52px;height:52px;object-fit:cover;border-radius:7px;border:1px solid #1e3a5f"/>
+      </a>
+      {% endif %}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.78rem;color:#94a3b8;line-height:1.45;margin-bottom:.3rem">
+          {{ reel.get('caption', '')[:140] }}{% if reel.get('caption', '')|length > 140 %}…{% endif %}
+        </div>
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+          {% if reel.get('like_count') %}
+          <span style="font-size:.68rem;padding:.14rem .42rem;border-radius:4px;background:#1e293b;color:#64748b">
+            ♥ {{ "{:,}".format(reel.like_count | int) }} likes
+          </span>
+          {% endif %}
+          {% if reel.get('video_view_count') %}
+          <span style="font-size:.68rem;padding:.14rem .42rem;border-radius:4px;background:#1e293b;color:#64748b">
+            ▶ {{ "{:,}".format(reel.video_view_count | int) }} views
+          </span>
+          {% endif %}
+          {% if ne_score is not none %}
+          <span style="font-size:.68rem;padding:.14rem .55rem;border-radius:4px;background:{{ tier_color }}22;color:{{ tier_color }};font-weight:700">
+            Neural {{ ne_score }}/100 · {{ ne_tier }}
+          </span>
+          {% endif %}
+          {% if ne.get('early_hook_strong') %}
+          <span style="font-size:.68rem;padding:.14rem .42rem;border-radius:4px;background:rgba(34,197,94,.08);color:#22c55e">
+            Strong hook
+          </span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {# Brain simulation video — replaces static SVG when video is available #}
+    {% set reel_loop_idx = loop.index0 %}
+    {% if reel.get('sim_video_path') and audit_id %}
+    <div style="margin:.35rem 0 .6rem">
+      <div style="font-size:.7rem;color:#4ade80;font-weight:600;margin-bottom:.4rem;letter-spacing:.03em">
+        ▶ BRAIN SIMULATION · fMRI activation as reel plays
+        <span style="color:#334155;font-weight:400;margin-left:.5rem">Left: stimulus · Right: predicted brain response (5s lag)</span>
+      </div>
+      <video
+        controls preload="metadata" playsinline
+        style="width:100%;border-radius:8px;border:1px solid #1e3a5f;background:#000;max-height:260px"
+        src="/audit/{{ audit_id }}/tribe-video/{{ reel_loop_idx }}/brain">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    {% elif reel.get('anatomical_svg') %}
+    <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin:.35rem 0 .6rem">
+      <div style="flex:1;min-width:200px">{{ reel.anatomical_svg | safe }}</div>
+      <div style="flex:1;min-width:200px">{{ reel.brain_map_svg | safe }}</div>
+    </div>
+    {% else %}
+    <div style="margin:.35rem 0 .6rem">{{ reel.brain_map_svg | safe }}</div>
+    {% endif %}
+
+    {# Interpretation #}
+    {% if ne.get('interpretation') %}
+    <div style="font-size:.78rem;color:#cbd5e1;line-height:1.5;padding:.45rem .65rem;
+      background:#0f172a;border-radius:6px;border-left:2px solid {{ tier_color }}">
+      {{ ne.interpretation }}
+    </div>
+    {% endif %}
+
+    {# Consistency + hook ratio badges #}
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem">
+      {% if ne.get('consistency_score') is not none %}
+      <span style="font-size:.7rem;padding:.16rem .48rem;border-radius:5px;background:#1e1e1e;color:#94a3b8">
+        Consistency {{ ne.consistency_score }}%
+      </span>
+      {% endif %}
+      {% if ne.get('n_trs_analyzed') %}
+      <span style="font-size:.7rem;padding:.16rem .48rem;border-radius:5px;background:#1e1e1e;color:#64748b">
+        {{ ne.n_trs_analyzed }} TRs analysed
+      </span>
+      {% endif %}
+      {% if reel.get('reel_url') %}
+      <a href="{{ reel.reel_url }}" target="_blank" rel="noopener"
+        style="font-size:.7rem;padding:.16rem .48rem;border-radius:5px;background:#1e293b;
+               color:#60a5fa;text-decoration:none">
+        View Reel →
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  {% elif reel.get('error') %}
+  <div style="background:#0d1117;border:1px dashed #374151;border-radius:8px;padding:.65rem .85rem;
+    margin-bottom:.6rem;font-size:.75rem;color:#6b7280">
+    ⚠ {{ reel.get('reel_url', 'Reel') }} — {{ reel.error }}
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  <div style="font-size:.61rem;color:#374151;margin-top:.5rem">
+    Meta TRIBE v2 predicts fMRI cortical activations when a human watches the video.
+    7 Yeo functional networks · Schaefer-1000 parcellation · CC-BY-NC-4.0
+  </div>
+
+</div>
+</details>
+{% elif sma and sma.get('platforms') %}
+{# Tribe not available — show a teaser / unavailable notice #}
+<details id="section-reels_neural" class="audit-section" open>
+<summary class="section-header">
+  <span class="section-title">Reels Neural Engagement · Meta TRIBE v2</span>
+  <span style="font-size:.68rem;color:#4b5563;font-weight:500;margin-left:.5rem">not processed</span>
+</summary>
+<div class="section-body">
+  <div style="padding:1.2rem;background:#0d1117;border:1px dashed #1e3a5f;border-radius:10px;
+    text-align:center;color:#6b7280;font-size:.82rem;line-height:1.6">
+    No Reels with video content were found in this brand's public Instagram posts,
+    or TRIBE v2 inference was skipped.<br>
+    <span style="font-size:.72rem;color:#374151">
+      TRIBE v2 requires downloadable Reels via yt-dlp and the model weights (~several GB) to be cached.
+    </span>
+  </div>
+</div>
+</details>
+{% endif %}
+<!-- /SECTION:reels_neural -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION: FINANCIAL & BRAND SNAPSHOT                                        #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:financial_snapshot -->
+{% set _has_fin = bb_revenue_range or bb_store_count or bb_valuation or bb_yoy_growth or bb_parent_company or bb_ceo %}
+<details class="section-accordion" open>
+  <summary class="section-header" style="background:linear-gradient(135deg,#0d1a0d,#0a1a0a)">
+    <span class="section-num" style="color:var(--green)">💰</span>
+    <span class="section-title">Financial &amp; Brand Snapshot</span>
+    <span class="section-score-badge" style="color:var(--green);border-color:rgba(34,197,94,.3)">
+      {% if bb_revenue_range and bb_revenue_range != 'Not found publicly' %}{{ bb_revenue_range }}{% else %}Public data{% endif %}
+    </span>
+    <span class="accordion-arrow" style="color:var(--green)">▾</span>
+  </summary>
+  <div class="section-body">
+
+    {# Financial table #}
+    <div class="subsec">
+      <div class="subsec-title">Financial Snapshot</div>
+      <table class="info-table" style="border-collapse:collapse">
+        <tbody>
+          {% for label, val in [
+            ('Revenue (est.)',      bb_revenue_range),
+            ('YoY Growth',          bb_yoy_growth),
+            ('Valuation',           bb_valuation),
+            ('Funding Stage',       bb.funding_stage),
+            ('Store Count',         bb_store_count),
+            ('Founded',             bb.founding_year),
+            ('CEO / Founders',      bb_ceo),
+            ('Parent Company',      bb_parent_company),
+            ('HQ',                  bb.hq),
+          ] %}
+          {% if val and val != 'Not found publicly' and val != 'Independent' %}
+          <tr>
+            <td style="padding:.5rem .75rem;font-size:.8rem;color:var(--muted);white-space:nowrap;width:36%">{{ label }}</td>
+            <td style="padding:.5rem .75rem;font-size:.86rem;font-weight:600;color:var(--text)">{{ val }}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {# Domain split analysis #}
+    {% if bb_domain_variants %}
+    <div class="subsec">
+      <div class="subsec-title">Domain Analysis</div>
+      <div class="card" style="border-left:3px solid {% if bb_domain_variants.secondary %}var(--amber){% else %}var(--green){% endif %}">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.55rem">
+          {% if bb_domain_variants.primary %}
+          <span style="font-size:.82rem"><strong>Primary:</strong> {{ bb_domain_variants.primary }}</span>
+          {% endif %}
+          {% if bb_domain_variants.secondary %}
+          <span style="font-size:.82rem;color:var(--amber)"><strong>Secondary:</strong> {{ bb_domain_variants.secondary }}</span>
+          {% endif %}
+        </div>
+        {% if bb_domain_variants.seo_note %}
+        <div style="font-size:.82rem;color:var(--muted);line-height:1.5">{{ bb_domain_variants.seo_note }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# Awards / press #}
+    {% if bb_awards %}
+    <div class="subsec">
+      <div class="subsec-title">Awards &amp; Recognition</div>
+      <ul class="exec-list" style="list-style:none;padding:0">
+        {% for award in bb_awards[:5] %}
+        <li style="padding:.35rem 0;padding-left:1.2rem;position:relative;border-bottom:1px solid var(--border);font-size:.84rem">
+          <span style="position:absolute;left:0;color:var(--amber)">★</span>{{ award }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {# Category expansion table #}
+    {% if bb_category_expansion %}
+    <div class="subsec">
+      <div class="subsec-title">Category Expansion Tracker</div>
+      <table class="info-table" style="border-collapse:collapse">
+        <thead>
+          <tr>
+            <th style="padding:.4rem .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Category</th>
+            <th style="padding:.4rem .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Status</th>
+            <th style="padding:.4rem .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exp in bb_category_expansion %}
+          {% set s_color = '#22c55e' if exp.status == 'Launched' else ('#f59e0b' if exp.status in ['Testing', 'Planned'] else '#6b7280') %}
+          <tr>
+            <td style="padding:.45rem .75rem;font-size:.84rem;font-weight:600;color:var(--text)">{{ exp.category }}</td>
+            <td style="padding:.45rem .75rem">
+              <span style="font-size:.73rem;font-weight:700;padding:.15rem .5rem;border-radius:4px;background:{{ s_color }}22;color:{{ s_color }}">{{ exp.status }}</span>
+            </td>
+            <td style="padding:.45rem .75rem;font-size:.82rem;color:var(--muted)">{{ exp.note or '' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {# Competitive moat #}
+    {% set _moat = bb_moat or res_moat %}
+    {% if _moat %}
+    <div class="subsec">
+      <div class="subsec-title">Competitive Moat</div>
+      <div class="card" style="border-left:3px solid var(--blue);font-size:.88rem;line-height:1.65;color:var(--text)">{{ _moat }}</div>
+    </div>
+    {% endif %}
+
+  </div>
+</details>
+<!-- /SECTION:financial_snapshot -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION: COMPETITIVE LANDSCAPE                                              #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:competitive_landscape -->
+{% set _has_comp = res.top_competitors and res.top_competitors | length > 0 %}
+{% if _has_comp %}
+<details class="section-accordion" open>
+  <summary class="section-header" style="background:linear-gradient(135deg,#1a0a0a,#1a0a0d)">
+    <span class="section-num" style="color:var(--red)">⚔</span>
+    <span class="section-title">Competitive Landscape</span>
+    <span class="section-score-badge" style="color:var(--red);border-color:rgba(239,68,68,.3)">
+      {{ res.top_competitors | length }} rivals mapped
+    </span>
+    <span class="accordion-arrow" style="color:var(--red)">▾</span>
+  </summary>
+  <div class="section-body">
+
+    {# Competitor table with threat levels #}
+    <div class="subsec">
+      <div class="subsec-title">Direct Competitors</div>
+      <div style="display:flex;flex-direction:column;gap:.65rem">
+        {% for comp in res.top_competitors %}
+        {% set threat = comp.threat_level or 'Medium' %}
+        {% set t_color = '#ef4444' if threat == 'High' else ('#f59e0b' if threat == 'Medium' else '#22c55e') %}
+        {% set t_icon = '🔴' if threat == 'High' else ('🟡' if threat == 'Medium' else '🟢') %}
+        <div class="card" style="border-left:3px solid {{ t_color }}">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;flex-wrap:wrap">
+            <div>
+              <div style="display:flex;align-items:center;gap:.55rem;margin-bottom:.25rem">
+                <span style="font-size:.92rem;font-weight:700;color:var(--text)">{{ comp.name }}</span>
+                <span style="font-size:.72rem;font-weight:700;padding:.12rem .45rem;border-radius:4px;background:{{ t_color }}22;color:{{ t_color }}">{{ t_icon }} {{ threat }} threat</span>
+                {% if comp.price_range %}
+                <span style="font-size:.72rem;color:var(--muted)">{{ comp.price_range }}</span>
+                {% endif %}
+              </div>
+              <div style="font-size:.82rem;color:var(--muted);margin-bottom:.3rem">{{ comp.positioning or '' }}</div>
+              {% if comp.why_they_win %}
+              <div style="font-size:.8rem;color:#f97316"><strong>Why they win:</strong> {{ comp.why_they_win }}</div>
+              {% endif %}
+              {% if comp.threat_reason %}
+              <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem">{{ comp.threat_reason }}</div>
+              {% endif %}
+            </div>
+            {% if comp.url %}
+            <a href="{{ comp.url }}" target="_blank" style="font-size:.73rem;color:var(--blue);white-space:nowrap;flex-shrink:0">↗ Visit</a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {# Where brand wins vs loses #}
+    {% if res.where_brand_wins or res.where_brand_loses %}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem">
+      {% if res.where_brand_wins %}
+      <div class="card" style="border-left:3px solid var(--green)">
+        <div class="subsec-title" style="color:var(--green);border-bottom:none;margin-bottom:.55rem">Where brand wins ✓</div>
+        <ul class="exec-list wins" style="list-style:none;padding:0">
+          {% for win in res.where_brand_wins[:4] %}
+          <li style="padding:.3rem 0;padding-left:1.1rem;position:relative;font-size:.82rem;border-bottom:1px solid var(--border)">
+            <span style="position:absolute;left:0;color:var(--green)">✓</span>{{ win }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if res.where_brand_loses %}
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div class="subsec-title" style="color:var(--red);border-bottom:none;margin-bottom:.55rem">Where brand loses ✗</div>
+        <ul class="exec-list" style="list-style:none;padding:0">
+          {% for loss in res.where_brand_loses[:4] %}
+          <li style="padding:.3rem 0;padding-left:1.1rem;position:relative;font-size:.82rem;border-bottom:1px solid var(--border)">
+            <span style="position:absolute;left:0;color:var(--red)">✗</span>{{ loss }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {# Omnichannel signals #}
+    {% set _omni = res_omnichannel %}
+    {% if _omni %}
+    <div class="subsec">
+      <div class="subsec-title">Omnichannel &amp; Offline</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.65rem">
+        {% for label, val, icon in [
+          ('Offline Stores', _omni.offline_stores_detected, '🏪'),
+          ('Franchise Model', _omni.franchise_model, '🤝'),
+          ('WhatsApp Commerce', _omni.whatsapp_commerce, '💬'),
+          ('Email / CRM', _omni.email_crm, '📧'),
+        ] %}
+        {% if val and val != 'Not detected' and val != 'Unknown' %}
+        <div class="card" style="padding:.75rem 1rem">
+          <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem">{{ icon }} {{ label }}</div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--text)">{{ val }}</div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% if _omni.o2o_gap and _omni.o2o_gap != 'Not applicable (pure D2C)' %}
+        <div class="card" style="grid-column:1/-1;padding:.75rem 1rem;border-left:3px solid var(--amber)">
+          <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:.3rem">⚠ O2O Gap</div>
+          <div style="font-size:.84rem;color:var(--text)">{{ _omni.o2o_gap }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {# International signals #}
+    {% if res_international and res_international != 'No signals detected' %}
+    <div class="subsec">
+      <div class="subsec-title">International Expansion Signals</div>
+      <div class="card" style="border-left:3px solid var(--blue);font-size:.85rem;line-height:1.6;color:var(--text)">🌍 {{ res_international }}</div>
+    </div>
+    {% endif %}
+
+  </div>
+</details>
+{% endif %}
+<!-- /SECTION:competitive_landscape -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION: PRIORITY FRAMEWORK                                                 #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:priority_framework -->
+{% set _total_recs = (priority_recs.red | length) + (priority_recs.yellow | length) + (priority_recs.green | length) %}
+{% if _total_recs > 0 %}
+<details class="section-accordion" open>
+  <summary class="section-header" style="background:linear-gradient(135deg,#1a0d00,#1a1000)">
+    <span class="section-num" style="color:var(--amber)">🎯</span>
+    <span class="section-title">Priority Action Framework</span>
+    <span class="section-score-badge" style="color:var(--amber);border-color:rgba(245,158,11,.3)">
+      {{ _total_recs }} prioritised fixes
+    </span>
+    <span class="accordion-arrow" style="color:var(--amber)">▾</span>
+  </summary>
+  <div class="section-body">
+
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.55">
+      Recommendations ranked by impact × effort. 🔴 Fix immediately · 🟡 Build in Q3 · 🟢 Medium-term
+    </p>
+
+    {% for tier, tier_label, tier_color, tier_bg, tier_icon, tier_timeline in [
+      ('red',    'Fix Immediately',  '#ef4444', 'rgba(239,68,68,.08)',   '🔴', 'This week'),
+      ('yellow', 'Build This Quarter', '#f59e0b', 'rgba(245,158,11,.08)', '🟡', 'This quarter'),
+      ('green',  'Medium-Term',      '#22c55e', 'rgba(34,197,94,.08)',   '🟢', 'Next quarter+'),
+    ] %}
+    {% set tier_recs = priority_recs[tier] %}
+    {% if tier_recs %}
+    <div style="margin-bottom:1.75rem">
+      <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.85rem">
+        <span style="font-size:1.1rem">{{ tier_icon }}</span>
+        <span style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:{{ tier_color }}">{{ tier_label }}</span>
+        <span style="font-size:.72rem;padding:.12rem .45rem;border-radius:4px;background:{{ tier_bg }};color:{{ tier_color }};border:1px solid {{ tier_color }}44">{{ tier_timeline }}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.65rem">
+        {% for rec in tier_recs %}
+        <div class="card" style="border-left:3px solid {{ tier_color }};padding:1rem 1.15rem">
+          <div style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.35rem">{{ rec.fix }}</div>
+          <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.35rem">
+            {% if rec.effort %}
+            <span style="font-size:.71rem;padding:.1rem .4rem;border-radius:4px;background:var(--card2);color:var(--muted)">Effort: {{ rec.effort }}</span>
+            {% endif %}
+            {% if rec.impact_estimate %}
+            <span style="font-size:.71rem;padding:.1rem .4rem;border-radius:4px;background:{{ tier_bg }};color:{{ tier_color }}">{{ rec.impact_estimate }}</span>
+            {% endif %}
+            {% if rec.time_to_see_results %}
+            <span style="font-size:.71rem;padding:.1rem .4rem;border-radius:4px;background:var(--card2);color:var(--muted)">⏱ {{ rec.time_to_see_results }}</span>
+            {% endif %}
+            {% if rec.source %}
+            <span style="font-size:.71rem;padding:.1rem .4rem;border-radius:4px;background:rgba(59,130,246,.1);color:var(--blue)">{{ rec.source }}</span>
+            {% endif %}
+          </div>
+          {% if rec.impact_metric %}
+          <div style="font-size:.78rem;color:var(--muted)">Improves: <strong style="color:var(--text)">{{ rec.impact_metric }}</strong></div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+  </div>
+</details>
+{% endif %}
+<!-- /SECTION:priority_framework -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# SECTION: 10-DIMENSION SCORECARD                                             #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<!-- SECTION:scorecard -->
+<details class="section-accordion" open>
+  <summary class="section-header" style="background:linear-gradient(135deg,#0a0a1a,#0d0d20)">
+    <span class="section-num" style="color:var(--purple)">◈</span>
+    <span class="section-title">10-Dimension Audit Scorecard</span>
+    <span class="section-score-badge" style="color:var(--purple);border-color:rgba(167,139,250,.3)">
+      {{ scorecard_overall }}/100 overall
+    </span>
+    <span class="accordion-arrow" style="color:var(--purple)">▾</span>
+  </summary>
+  <div class="section-body">
+
+    {# Overall score bar #}
+    {% set sc_color = '#22c55e' if scorecard_overall >= 70 else ('#f59e0b' if scorecard_overall >= 50 else '#ef4444') %}
+    <div style="margin-bottom:1.5rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem">
+        <span style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)">Overall Brand Health Score</span>
+        <span style="font-size:1.6rem;font-weight:800;color:{{ sc_color }}">{{ scorecard_overall }}<span style="font-size:.85rem;font-weight:500;color:var(--muted)">/100</span></span>
+      </div>
+      <div style="height:8px;background:#1e1e1e;border-radius:4px;overflow:hidden">
+        <div style="height:100%;width:{{ scorecard_overall }}%;background:{{ sc_color }};border-radius:4px;transition:width .4s"></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.4rem">
+        {% if scorecard_overall >= 70 %}Strong performer — maintain and accelerate
+        {% elif scorecard_overall >= 50 %}Above average — targeted improvements will compound quickly
+        {% elif scorecard_overall >= 35 %}Below average — foundational fixes will have high ROI
+        {% else %}Critical gaps — prioritise red items immediately{% endif %}
+      </div>
+    </div>
+
+    {# 10 dimension cards #}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem">
+      {% for card in scorecard_10 %}
+      {% set c_color = '#22c55e' if card.score >= 70 else ('#f59e0b' if card.score >= 50 else '#ef4444') %}
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;position:relative;overflow:hidden">
+        {# Background fill bar #}
+        <div style="position:absolute;bottom:0;left:0;width:{{ card.score }}%;height:3px;background:{{ c_color }};opacity:.6"></div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.35rem">
+          <div>
+            <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)">{{ card.icon }} {{ card.dim }}</div>
+          </div>
+          <span style="font-size:1.25rem;font-weight:800;color:{{ c_color }};flex-shrink:0;margin-left:.5rem">{{ card.score }}</span>
+        </div>
+        {# Score bar #}
+        <div style="height:4px;background:#1e1e1e;border-radius:2px;overflow:hidden;margin-bottom:.45rem">
+          <div style="height:100%;width:{{ card.score }}%;background:{{ c_color }};border-radius:2px"></div>
+        </div>
+        {% if card.note %}
+        <div style="font-size:.75rem;color:var(--muted);line-height:1.45">{{ card.note | truncate(90) }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</details>
+<!-- /SECTION:scorecard -->
+
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+{# FOOTER                                                                      #}
+{# ═══════════════════════════════════════════════════════════════════════════ #}
+<footer>
+  Generated by Research Agent &nbsp;·&nbsp; {{ generated_at }}<br>
+  Data sourced from public web only &nbsp;·&nbsp; Not financial advice<br>
+  <span style="font-size:.71rem;color:#3f3f3f">Benchmarks based on analysis of 50+ Indian D2C brands. Updated quarterly.</span>
+</footer>
+
+{# ── Action Plan JS ────────────────────────────────────────────────────────── #}
+<div id="rpt-ap-meta"
+  data-brand="{{ brand_name | e }}"
+  data-platform="{{ platform | e }}"
+  style="display:none"></div>
+
+<style>
+.ap-btn{display:inline-flex;align-items:center;gap:.28rem;margin-top:.45rem;
+  padding:.26rem .65rem;border-radius:5px;border:1px solid #2a2a2a;
+  background:#131313;color:#9ca3af;font-size:.73rem;font-weight:600;cursor:pointer;
+  transition:color .15s,border-color .15s}
+.ap-btn:hover{color:var(--amber);border-color:rgba(245,158,11,.4)}
+.ap-btn:disabled{opacity:.45;cursor:default}
+</style>
+
+<script>
+(function(){
+  var _meta = document.getElementById('rpt-ap-meta');
+  var _brand = _meta ? _meta.dataset.brand : '';
+  var _platform = _meta ? _meta.dataset.platform : 'shopify';
+
+  window.getActionPlan = function(btn) {
+    var finding = btn.getAttribute('data-finding');
+    var wrap = btn.parentElement;
+    var res = wrap.querySelector('.ap-result');
+    if (!res) return;
+
+    // Toggle if already loaded
+    if (btn.dataset.loaded === '1') {
+      var hidden = res.style.display === 'none';
+      res.style.display = hidden ? 'block' : 'none';
+      btn.innerHTML = hidden
+        ? '&#8679; Hide Plan'
+        : '&#8594; Get Action Plan';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span style="display:inline-block;animation:ap-spin .8s linear infinite">&#9696;</span> Generating…';
+    res.style.display = 'block';
+    res.innerHTML = '<div style="font-size:.78rem;color:#6b7280;padding:.5rem 0">Analysing fix…</div>';
+
+    fetch('/action-plan', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        finding: finding,
+        brand_name: _brand,
+        platform: _platform || 'shopify',
+      })
+    })
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+    .then(function(x){
+      if (!x.ok) throw new Error(x.d.detail || 'Failed');
+      res.innerHTML = renderPlan(x.d);
+      btn.innerHTML = '&#8679; Hide Plan';
+      btn.disabled = false;
+      btn.dataset.loaded = '1';
+    })
+    .catch(function(e){
+      res.innerHTML = '<div style="color:#ef4444;font-size:.77rem">&#9888; ' + e.message + '</div>';
+      btn.innerHTML = '&#8594; Get Action Plan';
+      btn.disabled = false;
+    });
+  };
+
+  function renderPlan(p) {
+    if (p._parse_error) return '<div style="color:#ef4444;font-size:.78rem">Could not parse plan.</div>';
+
+    var chips = '';
+    if (p.estimated_time)   chips += badge('#93c5fd','rgba(59,130,246,.15)','rgba(59,130,246,.3)','&#9201; '+p.estimated_time);
+    if (p.estimated_impact) chips += badge('#86efac','rgba(34,197,94,.12)','rgba(34,197,94,.25)',p.estimated_impact);
+    if (p.difficulty)       chips += badge('#fcd34d','rgba(245,158,11,.12)','rgba(245,158,11,.25)',p.difficulty);
+
+    var steps = (p.steps||[]).map(function(s){
+      return '<div style="padding:.5rem 0;border-bottom:1px solid #1e1e1e;'
+        +'display:grid;grid-template-columns:22px 1fr;gap:.65rem;align-items:start">'
+        +'<span style="width:22px;height:22px;border-radius:50%;background:#3b82f6;'
+        +'color:#fff;font-size:.66rem;font-weight:700;display:flex;'
+        +'align-items:center;justify-content:center;flex-shrink:0">'+s.step+'</span>'
+        +'<div>'
+        +(s.action ? '<div style="font-weight:600;font-size:.83rem;color:#e8e8e8">'+esc(s.action)+'</div>' : '')
+        +(s.detail ? '<div style="font-size:.78rem;color:#9ca3af;margin-top:.18rem">'+esc(s.detail)+'</div>' : '')
+        +(s.tool   ? '<div style="font-size:.73rem;color:#f59e0b;margin-top:.16rem">Tool: '+esc(s.tool)+'</div>' : '')
+        +'</div></div>';
+    }).join('');
+
+    var alt = p.if_not_on_shopify
+      ? '<div style="font-size:.77rem;color:#6b7280;margin-top:.5rem;padding:.4rem .65rem;'
+        +'background:#0f172a;border-radius:6px"><span style="font-weight:600;color:#9ca3af">'
+        +'Non-Shopify:</span> '+esc(p.if_not_on_shopify)+'</div>'
+      : '';
+
+    var resources = (p.resources||[]).map(function(r){
+      return '<li style="font-size:.77rem;color:#9ca3af;padding:.15rem 0">'+esc(r)+'</li>';
+    }).join('');
+
+    return '<div style="background:#111827;border:1px solid #1e3a5f;border-radius:9px;'
+      +'padding:.9rem 1.1rem;margin-top:.6rem">'
+      +'<div style="display:flex;align-items:flex-start;justify-content:space-between;'
+      +'margin-bottom:.65rem;gap:.5rem;flex-wrap:wrap">'
+      +'<div style="font-size:.88rem;font-weight:700;color:#e8e8e8">'+esc(p.title||'Action Plan')+'</div>'
+      +'<div style="display:flex;gap:.35rem;flex-wrap:wrap">'+chips+'</div>'
+      +'</div>'
+      +(steps ? '<div style="margin-bottom:.5rem">'+steps+'</div>' : '')
+      +alt
+      +(resources ? '<div style="margin-top:.5rem"><div style="font-size:.66rem;font-weight:700;'
+        +'text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:.25rem">'
+        +'Resources</div><ul style="list-style:none;padding:0">'+resources+'</ul></div>' : '')
+      +'</div>';
+  }
+
+  function badge(c,bg,bc,t){
+    return '<span style="padding:.15rem .52rem;border-radius:5px;font-size:.7rem;font-weight:700;'
+      +'color:'+c+';background:'+bg+';border:1px solid '+bc+'">'+t+'</span>';
+  }
+
+  function esc(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+})();
+</script>
+<style>@keyframes ap-spin{to{transform:rotate(360deg)}}</style>
+
+<script>
+/* ── PDF print: open all <details> before printing, restore after ── */
+(function(){
+  var _closedDetails = [];
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details:not([open])').forEach(function(d){
+      d.setAttribute('open','');
+      _closedDetails.push(d);
+    });
+  });
+  window.addEventListener('afterprint', function(){
+    _closedDetails.forEach(function(d){ d.removeAttribute('open'); });
+    _closedDetails = [];
+  });
+})();
+</script>
+
+</body>
+</html>
